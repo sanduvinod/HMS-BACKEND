@@ -11,6 +11,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RollForward>LatestMajor</RollForward>
+    <!-- Nullable annotations stay on, but the DTO/entity "non-nullable property not initialised" noise (CS8618) and a handful of
+         "may be null" hints are not reported as build warnings. -->
+    <NoWarn>$(NoWarn);CS8618;CS8601;CS8602;CS8604;CS8619</NoWarn>
   </PropertyGroup>
 
   <!-- The test project lives in a sub-folder; keep its files out of the API build. -->

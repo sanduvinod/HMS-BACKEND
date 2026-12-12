@@ -251,12 +251,24 @@ namespace HMS.API.Infrastructure.Migrations
                 principalColumns: new[] { "HospitalId", "Id" },
                 onDelete: ReferentialAction.Restrict);
 
+            // Older rows may point at a doctor that no longer exists; clear the link so the foreign key can be added.
+            migrationBuilder.Sql(@"
+UPDATE ""OpInvoices"" i SET ""DoctorId"" = NULL
+WHERE ""DoctorId"" IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM ""Doctors"" d WHERE d.""HospitalId"" = i.""HospitalId"" AND d.""Id"" = i.""DoctorId"");");
+
             migrationBuilder.AddForeignKey(
                 name: "FK_OpInvoices_Doctors_HospitalId_DoctorId",
                 table: "OpInvoices",
                 columns: new[] { "HospitalId", "DoctorId" },
                 principalTable: "Doctors",
                 principalColumns: new[] { "HospitalId", "Id" });
+
+            // Register records copied a patient id out of their JSON; ones naming a patient that no longer exists lose the link (the record itself stays).
+            migrationBuilder.Sql(@"
+UPDATE ""RegisterRecords"" r SET ""PatientId"" = NULL
+WHERE ""PatientId"" IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM ""Patients"" p WHERE p.""HospitalId"" = r.""HospitalId"" AND p.""Id"" = r.""PatientId"");");
 
             migrationBuilder.AddForeignKey(
                 name: "FK_RegisterRecords_Patients_HospitalId_PatientId",
