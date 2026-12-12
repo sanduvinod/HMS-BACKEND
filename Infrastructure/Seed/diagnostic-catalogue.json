@@ -1,0 +1,7813 @@
+[
+{
+"department": "Laboratory",
+"name": "17-alpha Hydroxy Progesterone (17-OHP)",
+"method": "ELISA",
+"sample": "Serum(1 ml)",
+"temperature": "R/F",
+"schedule": "2&4",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Absolute Lymphocyte Count",
+"method": "CellCounter/Microscopy",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Dialy",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Absolute Lymphocyte Count",
+"unit": "/cumm",
+"type": "number",
+"rangeText": "1,000 - 3,000",
+"low": 1000.0,
+"high": 3000.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Absolute Neutrophil Count",
+"method": "CellCounter/Microscopy",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Dialy",
+"reportingTime": "9hours",
+"parameters": [
+{
+"name": "Absolute Neutrophil Count",
+"unit": "/cumm",
+"type": "number",
+"rangeText": "2,000 - 7,000",
+"low": 2000.0,
+"high": 7000.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Absolute Eosinophil Count",
+"method": "CellCounter/Microscopy",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Dialy",
+"reportingTime": "10hours",
+"parameters": [
+{
+"name": "Absolute Eosinophil Count",
+"unit": "/cumm",
+"type": "number",
+"rangeText": "20 - 500",
+"low": 20.0,
+"high": 500.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Acid Fast Suspectibility - 10 drugs",
+"method": "AutomatedCultureSystem",
+"sample": "Mycobacterium PositiveCulture",
+"temperature": "R",
+"schedule": "Dialy",
+"reportingTime": "2weeks",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Acid Fast Suspectibility - 10 drugs",
+"method": "L -J Method",
+"sample": "Mycobacterium PositiveCulture",
+"temperature": "R",
+"schedule": "Dialy",
+"reportingTime": "4weeks",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Acid Fast Suspectibility - 5 drugs",
+"method": "AutomatedCultureSystem",
+"sample": "Mycobacterium PositiveCulture",
+"temperature": "R",
+"schedule": "Dialy",
+"reportingTime": "2weeks",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Acid Fast Suspectibility - 5 drugs",
+"method": "L -J Method",
+"sample": "Mycobacterium PositiveCulture",
+"temperature": "R",
+"schedule": "Dialy",
+"reportingTime": "4weeks",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Acid Phosphatase - Prostatic (PAP)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Dialy",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Acid Phosphatase - Total",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Dialy",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Activated Partial Thromboplastin Time (APTT/PTTK)",
+"method": "Clotting",
+"sample": "CitratedPlasma (1ml)",
+"temperature": "F",
+"schedule": "Dialy",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Activated Partial Thromboplastin Time (APTT/PTTK)",
+"unit": "seconds",
+"type": "number",
+"rangeText": "25 - 35",
+"low": 25.0,
+"high": 35.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Acetyl Choline Receptor Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Dialy",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Adenosine Deaminase (ADA)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Dialy",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Adreno Corticotrophic Hormone (ACTH)",
+"method": "Chemiluminescence",
+"sample": "Plasma-EDT A (2ml)",
+"temperature": "F",
+"schedule": "Dialy",
+"reportingTime": "9hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "AFB Culture",
+"method": "AutomatedCultureSystem",
+"sample": "BodyFluids/CSF /Sputum/ Pus/urine(3ml)",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "2weeks",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "AFB Culture",
+"method": "L -J Method",
+"sample": "BodyFluids/CSF /Sputum/ Pus/urine(3ml)",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "6weeks",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Alanine Transaminase (ALT/SGPT)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Alanine Transaminase (ALT/SGPT)",
+"unit": "U/L",
+"type": "number",
+"rangeText": "10 - 40",
+"low": 10.0,
+"high": 40.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Albumin",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Albumin",
+"unit": "g/dL",
+"type": "number",
+"rangeText": "3.5 - 5.2",
+"low": 3.5,
+"high": 5.2
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Albumin/Creatinine Ratio",
+"method": "Spectrophotometry",
+"sample": "Urine(5ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Albumin/Creatinine Ratio",
+"unit": "mg/g",
+"type": "number",
+"rangeText": "< 30",
+"high": 30.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Alcohol",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Aldolase",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Aldosterone",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "F",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Alkaline Phosphatase (ALP)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Alkaline Phosphatase (ALP)",
+"unit": "U/L",
+"type": "number",
+"rangeText": "44 - 147",
+"low": 44.0,
+"high": 147.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Allergy Profile-Food (Non-Veg Only)",
+"method": "ELISA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Allergy Profile - Food (Veg+ Non-Veg)",
+"method": "ELISA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Allergy Profile - Food (Vegetarian Only)",
+"method": "ELISA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "2&6",
+"reportingTime": "25hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Allergy Profile - Inhalants",
+"method": "ELISA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "2&6",
+"reportingTime": "25hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Allergy Profile - Panel",
+"method": "ELISA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "2&6",
+"reportingTime": "25hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Alpha Feto Protein (AFP)",
+"method": "Chemiluminescence",
+"sample": "Serum",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Alpha Feto Protein (AFP)",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "< 10",
+"high": 10.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Ammonium",
+"method": "ICPAAS -",
+"sample": "Serum/EDTA Plasma (2ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Albert Stain (C.diphtheriae)",
+"method": "Albert stain",
+"sample": "Throat/Nasopharyngea",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Aminolevulinic Acid (ALA)",
+"method": "Chromatography",
+"sample": "Urine(25ml)24hrsUrine Volume",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "10hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Ammonia",
+"method": "Spectrophotometry",
+"sample": "Plasma- Na. Heparin (1ml)",
+"temperature": "F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Ammonia",
+"unit": "mcg/dL",
+"type": "number",
+"rangeText": "15 - 45",
+"low": 15.0,
+"high": 45.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Amylase",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Amylase",
+"unit": "U/L",
+"type": "number",
+"rangeText": "28 - 100",
+"low": 28.0,
+"high": 100.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Amphetamine",
+"method": "Flow Chromatography",
+"sample": "Urine Random (5ml) -",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anaerobic Stool Culture",
+"method": "Culture",
+"sample": "StoolinSterileTransport medium",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anaerobic Blood Culture",
+"method": "Culture",
+"sample": "Blood Na. Heparin (3 -5ml) -",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "7days",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anaerobic Pus/ Body Fluid Culture",
+"method": "Culture",
+"sample": "Pus/BodyFluidinsterile TransportMedium",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Aluminium",
+"method": "ICPAAS -",
+"sample": "Serum/EDTAPlasma (2ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anaerobic Swab Culture",
+"method": "Culture",
+"sample": "SwabinsterileTransport Medium",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "ANCA - Myeloperoxidase (p-ANCA)",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "ANCA - Serine Proteinase 3 (c-ANCA)",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Androstenedione (A4)",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Angiotensin Converting Enzyme (ACE)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/F",
+"schedule": "Daily",
+"reportingTime": "9hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Cyclic Citrullinated Peptide Antibody (CCP)",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti ds- DNA Antibody Titre",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti ds-DNA Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti ds-DNA Antibody",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Microsomal/ Thyroperoxidase Antibody (AMA)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Mitochondrial Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Mullarian Hormone",
+"method": "ELISA/CLIA",
+"sample": "Serum(l ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "25hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Mitochondrial Antibody",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti SS-A Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti SS-B Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Jo-I antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Neutrophilic Cytoplasmic Antibody (ANCA)",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Neutrophilic Cytoplasmic Antibody (ANCA) Titres",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Nuclear Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Nuclear Antibody",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Nuclear Antibody-Titres",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Phospholipid Antibody IgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Phospholipid Antibody IgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Sm Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Smooth Muscle Antibody - Titre (ASMA)",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Smooth Muscle Antibody (ASMA)",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Sperm Antibody (ASAB)",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Thrombin III (Antigenic)",
+"method": "Turbidometry",
+"sample": "Citrated Plasma (1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Thyroglobulin Antibody (ATG)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Apolipoprotein Al (APO-Al)",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Apolipoprotein B (APO-B)",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Arsenic",
+"method": "ICPAAS -",
+"sample": "WE -Heparin (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "ASO Titres (Anti Streptolysin 0)",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "ASO Titres (Anti Streptolysin 0)",
+"unit": "IU/mL",
+"type": "number",
+"rangeText": "< 200",
+"high": 200.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Aspartate Aminotransferase (AST/SGOT)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Aspartate Aminotransferase (AST/SGOT)",
+"unit": "U/L",
+"type": "number",
+"rangeText": "10 - 40",
+"low": 10.0,
+"high": 40.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Auramine Rhodamine Stain",
+"method": "Microscopy",
+"sample": "Sputum (2ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Adenovirus PCR",
+"method": "PCR",
+"sample": "Oral ,eye or nasal ,or repiratory fluid",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "1 &3",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Diuretic Hormone (ADH)",
+"method": "RIA",
+"sample": "WB -EDTA (3 ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Ovarian Antibodies",
+"method": "Elisa",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "13&6 ,",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti MuSK antibodies",
+"method": "Elisa",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "B-Type Natriuric Peptide (BNP)",
+"method": "Chemiluminescence",
+"sample": "Serum(1 ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "BCR-ABL(9:22) Qualitative",
+"method": "RealTimePCR",
+"sample": "WB -EDTA (3 ml)",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "BCR-ABL(9:22) Quantitative",
+"method": "RealTimePCR",
+"sample": "WB -EDTA (3 ml)",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Barbiturates",
+"method": "Flow Chromatography",
+"sample": "Urine Random (5 ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Bence Jones Protein (BJ Protein)",
+"method": "Biochemical",
+"sample": "Urine Random (5ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Bence Jones Protein (BJ Protein)",
+"unit": "",
+"type": "text",
+"rangeText": "Negative",
+"normal": "Negative",
+"options": [
+"Positive",
+"Negative"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Beta 2 Microglobulin",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Beta 2 Microglobulin",
+"unit": "mg/L",
+"type": "number",
+"rangeText": "0.8 - 2.2",
+"low": 0.8,
+"high": 2.2
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Beta Human Chorionic Gonodotropin Hormone",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Beta Human Chorionic Gonodotropin Hormone",
+"unit": "mIU/mL",
+"type": "number",
+"rangeText": "< 5 (non-pregnant)",
+"high": 5.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Beta Human Chorionic Gonodotropin Hormone Titre",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Beta Human Chorionic Gonodotropin Hormone (Free)",
+"method": "Chemiluminescence",
+"sample": "Serum(lml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Bicarbonate (Calculated from CO2)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Bicarbonate (Calculated from CO2)",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "22 - 29",
+"low": 22.0,
+"high": 29.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Bilirubin (Total+ Direct)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Total",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "0.3 - 1.2",
+"low": 0.3,
+"high": 1.2
+},
+{
+"name": "Direct",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "0.0 - 0.3",
+"low": 0.0,
+"high": 0.3
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Bilirubin Direct",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Bilirubin Direct",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "0.0 - 0.3",
+"low": 0.0,
+"high": 0.3
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Bilirubin Total",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Bilirubin Total",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "0.3 - 1.2",
+"low": 0.3,
+"high": 1.2
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Biopsy - Bone",
+"method": "Microscopy",
+"sample": "Bone",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "168 hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Biopsy - Extra Large Specimen",
+"method": "Microscopy",
+"sample": "Tissue (inbufferedformalin)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "98hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "BIOPSY - Large Specimen(> 5cm)",
+"method": "Microscopy",
+"sample": "Tissue (inbuffered formalin)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "98hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "BIOPSY - Medium Specimen (upto 5cm)",
+"method": "Microscopy",
+"sample": "Tissue (inbufferedformalin)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "98hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "BIOPSY - Small Specimen(< 2cm)",
+"method": "Microscopy",
+"sample": "Tissue (inbuffered formalin)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "98hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Biopsy - Uterus with both Tubes & Ovaries",
+"method": "Microscopy",
+"sample": "Tissue (inbufferedformalin)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "98hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Biopsy - Uterus with One Tube & Ovary",
+"method": "Microscopy",
+"sample": "Tissue (inbuffered formalin)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "98hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Biopsy - Uterus without Tubes & Ovaries",
+"method": "Microscopy",
+"sample": "Tissue (inbufferedformalin)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "98hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Bleeding Time",
+"method": "Manual Method",
+"sample": "LocalProcedure",
+"temperature": "NA",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Bleeding Time",
+"unit": "minutes",
+"type": "number",
+"rangeText": "2 - 7",
+"low": 2.0,
+"high": 7.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Blood Grouping (A,B,O) and Rh factor",
+"method": "Slide/Tube method",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Blood Picture - Peripheral Smear Examination",
+"method": "CellCounter/ Microscopy",
+"sample": "WBEDTA (3ml)/Smear Slides",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Blood Urea Nitrogen (BUN)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Blood Urea Nitrogen (BUN)",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "7 - 20",
+"low": 7.0,
+"high": 20.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Bone Marrow Examination",
+"method": "Microscopy",
+"sample": "BoneMarrow Smear",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Bone Marrow Iron Stain",
+"method": "Microscopy",
+"sample": "BoneMarrow Smear",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Brucella Antibody (B.Abortus & B.Melitensis)",
+"method": "AgglutinationMethod",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Brucella IgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Brucella lgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Brucella DNA PCR",
+"method": "RealTimePCR",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "3",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Benzodiazepines",
+"method": "Flow Chromatography",
+"sample": "Urine Random (5 ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Beta 2 glycoproteinlgM",
+"method": "ELISA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Beta 2 glycoprotein IgG",
+"method": "ELISA",
+"sample": "Serum (2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "CA125 - Ovarian Cancer marker",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "CA125 - Ovarian Cancer marker",
+"unit": "U/mL",
+"type": "number",
+"rangeText": "< 35",
+"high": 35.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "CA15.3 - Breast Cancer marker",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "CA15.3 - Breast Cancer marker",
+"unit": "U/mL",
+"type": "number",
+"rangeText": "< 30",
+"high": 30.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "CA19.9 - Pancreatic Cancer Marker",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "CA19.9 - Pancreatic Cancer Marker",
+"unit": "U/mL",
+"type": "number",
+"rangeText": "< 37",
+"high": 37.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Cadmium",
+"method": "ICPAAS -",
+"sample": "WB -Na. Heparin (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Calcitonin",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Calcium",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Calcium",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "8.5 - 10.5",
+"low": 8.5,
+"high": 10.5
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Carbamazepine (Tegretol)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Carbamazepine (Tegretol)",
+"unit": "mcg/mL",
+"type": "number",
+"rangeText": "4 - 12 (therapeutic)",
+"low": 4.0,
+"high": 12.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Carcino Embryonic Antigen (CEA)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Carcino Embryonic Antigen (CEA)",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "< 5.0",
+"high": 5.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Cardiolipin IgA Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cardiolipin IgG Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cardiolipin IgM Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Catecholamines",
+"method": "Chromatography",
+"sample": "Urine(5ml)&24hrsUrine",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Centromere Antibody",
+"method": "IFA",
+"sample": "Serum(I ml)",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "CD3/CD4/CD8",
+"method": "Immunophenotyping",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "CD4 Absolute Count",
+"method": "Immunophenotyping",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Ceruloplasmin",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cervical Swab Culture",
+"method": "Culture&Sensitivity",
+"sample": "SwabinsterileTransport Medium",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chikungunya IgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chikungunya (Rapid)",
+"method": "Flow Chromatography",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chikungunya RNA PCR",
+"method": "RealTimePCR",
+"sample": "WB EDTA -",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chlamydia IgG",
+"method": "ELISA",
+"sample": "Serum(I ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chlamydia IgM",
+"method": "ELISA",
+"sample": "Serum(I ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chloride",
+"method": "ISEDirect",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Chloride",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "98 - 107",
+"low": 98.0,
+"high": 107.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Cholesterol - HDL",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Cholesterol - HDL",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "M: > 40\nF: > 50",
+"low": 40.0,
+"lowF": 50.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Cholesterol - LDL Only",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "NA",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Cholesterol - LDL Only",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "< 100",
+"high": 100.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Cholesterol - Total",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Cholesterol - Total",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "< 200",
+"high": 200.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Cholinesterase",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chromium",
+"method": "ICPAAS -",
+"sample": "WBEDTA(3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chromosome Analysis",
+"method": "Karyotyping",
+"sample": "Peripheral Blood Na Heparin - (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "12 Days",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Circulating Immunocomplex (CIC)",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cocaine",
+"method": "Flow Chromatography",
+"sample": "Urine(5ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8 hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Clotting Time",
+"method": "Capillarymethod",
+"sample": "LocalProcedure",
+"temperature": "NA",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Clotting Time",
+"unit": "minutes",
+"type": "number",
+"rangeText": "4 - 9",
+"low": 4.0,
+"high": 9.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Complement 3 (C3)",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8 hours",
+"parameters": [
+{
+"name": "Complement 3 (C3)",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "90 - 180",
+"low": 90.0,
+"high": 180.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Complement 4 (C4)",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Complement 4 (C4)",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "10 - 40",
+"low": 10.0,
+"high": 40.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Complete Blood Count (CBC)",
+"method": "CellCounter",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8 hours",
+"parameters": [
+{
+"name": "Hemoglobin",
+"unit": "g/dL",
+"type": "number",
+"rangeText": "M: 13.0 - 17.0\nF: 12.0 - 15.5",
+"low": 13.0,
+"high": 17.0,
+"lowF": 12.0,
+"highF": 15.5
+},
+{
+"name": "Packed cell volume (PCV)",
+"unit": "%",
+"type": "number",
+"rangeText": "M: 40 - 50\nF: 36 - 46",
+"low": 40.0,
+"high": 50.0,
+"lowF": 36.0,
+"highF": 46.0
+},
+{
+"name": "RBC count",
+"unit": "million/cumm",
+"type": "number",
+"rangeText": "M: 4.5 - 5.5\nF: 3.8 - 4.8",
+"low": 4.5,
+"high": 5.5,
+"lowF": 3.8,
+"highF": 4.8
+},
+{
+"name": "MCV",
+"unit": "fL",
+"type": "number",
+"rangeText": "83 - 101",
+"low": 83.0,
+"high": 101.0
+},
+{
+"name": "MCH",
+"unit": "pg",
+"type": "number",
+"rangeText": "27 - 32",
+"low": 27.0,
+"high": 32.0
+},
+{
+"name": "MCHC",
+"unit": "g/dL",
+"type": "number",
+"rangeText": "31.5 - 34.5",
+"low": 31.5,
+"high": 34.5
+},
+{
+"name": "WBC count",
+"unit": "/cumm",
+"type": "number",
+"rangeText": "4,000 - 11,000",
+"low": 4000.0,
+"high": 11000.0
+},
+{
+"name": "Neutrophils",
+"unit": "%",
+"type": "number",
+"rangeText": "40 - 80",
+"low": 40.0,
+"high": 80.0
+},
+{
+"name": "Lymphocytes",
+"unit": "%",
+"type": "number",
+"rangeText": "20 - 40",
+"low": 20.0,
+"high": 40.0
+},
+{
+"name": "Eosinophils",
+"unit": "%",
+"type": "number",
+"rangeText": "1 - 6",
+"low": 1.0,
+"high": 6.0
+},
+{
+"name": "Monocytes",
+"unit": "%",
+"type": "number",
+"rangeText": "2 - 10",
+"low": 2.0,
+"high": 10.0
+},
+{
+"name": "Basophils",
+"unit": "%",
+"type": "number",
+"rangeText": "0 - 1",
+"low": 0.0,
+"high": 1.0
+},
+{
+"name": "Platelet count",
+"unit": "lakh/cumm",
+"type": "number",
+"rangeText": "1.5 - 4.1",
+"low": 1.5,
+"high": 4.1
+}
+],
+"category": "Haematology"
+},
+{
+"department": "Laboratory",
+"name": "Complete Blood Picture(CBP)",
+"method": "CellCounter/Microscopy",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Complete Urine Analysis (CUE)",
+"method": "Strip/Microscopy",
+"sample": "Urine(25ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Colour",
+"unit": "",
+"type": "text",
+"normal": "",
+"options": [
+"Pale yellow",
+"Yellow",
+"Dark yellow",
+"Amber",
+"Red",
+"Brown"
+],
+"group": "PHYSICAL EXAMINATION",
+"rangeText": ""
+},
+{
+"name": "Appearance",
+"unit": "",
+"type": "text",
+"normal": "Clear",
+"options": [
+"Clear",
+"Slightly turbid",
+"Turbid"
+],
+"group": "PHYSICAL EXAMINATION",
+"rangeText": "Clear"
+},
+{
+"name": "Reaction / pH",
+"unit": "",
+"type": "number",
+"rangeText": "4.5 - 8.0",
+"group": "PHYSICAL EXAMINATION",
+"low": 4.5,
+"high": 8.0
+},
+{
+"name": "Specific gravity",
+"unit": "",
+"type": "number",
+"rangeText": "1.010 - 1.025",
+"group": "PHYSICAL EXAMINATION",
+"low": 1.01,
+"high": 1.025
+},
+{
+"name": "Proteins",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Trace",
+"+",
+"++",
+"+++",
+"++++"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Nil"
+},
+{
+"name": "Glucose",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Trace",
+"+",
+"++",
+"+++",
+"++++"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Nil"
+},
+{
+"name": "Blood",
+"unit": "",
+"type": "text",
+"normal": "Negative",
+"options": [
+"Negative",
+"Positive"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Negative"
+},
+{
+"name": "Ketone bodies",
+"unit": "",
+"type": "text",
+"normal": "Negative",
+"options": [
+"Negative",
+"Positive"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Negative"
+},
+{
+"name": "Bilirubins",
+"unit": "",
+"type": "text",
+"normal": "Negative",
+"options": [
+"Negative",
+"Positive"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Negative"
+},
+{
+"name": "Urobilinogen",
+"unit": "",
+"type": "text",
+"normal": "Normal",
+"options": [
+"Normal",
+"Increased"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Normal"
+},
+{
+"name": "Nitrate",
+"unit": "",
+"type": "text",
+"normal": "Negative",
+"options": [
+"Negative",
+"Positive"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Negative"
+},
+{
+"name": "Pus cells",
+"unit": "/HPF",
+"type": "text",
+"normal": "",
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "0 - 4"
+},
+{
+"name": "Epithelial cells",
+"unit": "/HPF",
+"type": "text",
+"normal": "",
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "0 - 5"
+},
+{
+"name": "RBC cells",
+"unit": "/HPF",
+"type": "text",
+"normal": "",
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "0 - 5"
+},
+{
+"name": "Casts",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Present"
+],
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "Nil"
+},
+{
+"name": "Crystals",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Present"
+],
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "Nil"
+},
+{
+"name": "Others",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Present"
+],
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "Nil"
+}
+],
+"category": "Clinical Pathology"
+},
+{
+"department": "Laboratory",
+"name": "Coombs Test - Direct",
+"method": "Gel Typing",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Coombs Test - Direct",
+"unit": "",
+"type": "text",
+"rangeText": "Negative",
+"normal": "Negative",
+"options": [
+"Positive",
+"Negative"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Coombs Test - Indirect",
+"method": "Gel Typing",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Coombs Test - Indirect",
+"unit": "",
+"type": "text",
+"rangeText": "Negative",
+"normal": "Negative",
+"options": [
+"Positive",
+"Negative"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Copper",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cortisol Serum (3 to 5 PM)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Cortisol Serum (3 to 5 PM)",
+"unit": "mcg/dL",
+"type": "number",
+"rangeText": "2.3 - 11.9",
+"low": 2.3,
+"high": 11.9
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Cortisol Serum (7 to 9 AM)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Cortisol Serum (7 to 9 AM)",
+"unit": "mcg/dL",
+"type": "number",
+"rangeText": "6.2 - 19.4",
+"low": 6.2,
+"high": 19.4
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Cortisol Urine Total",
+"method": "Chemiluminescence",
+"sample": "Urine(5ml)&24 hrsUrine",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "C-Peptide",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "C-Peptide",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "1.1 - 4.4",
+"low": 1.1,
+"high": 4.4
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "C-Reactive Protein (CRP)",
+"method": "Immunoturbidometry/Nephlom etry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "C-Reactive Protein (CRP)",
+"unit": "mg/L",
+"type": "number",
+"rangeText": "< 6",
+"high": 6.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Creatine Kinase MB (CK-MB)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8 hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Creatinine",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Creatinine",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "M: 0.7 - 1.3\nF: 0.6 - 1.1",
+"low": 0.7,
+"high": 1.3,
+"lowF": 0.6,
+"highF": 1.1
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Creatinine Clearance Test",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)&Urine(5ml) 24hrsUrinesample",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Creatinine Clearance Test",
+"unit": "mL/min",
+"type": "number",
+"rangeText": "85 - 125",
+"low": 85.0,
+"high": 125.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Creatinine Kinase (CPK)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Creatinine Kinase (CPK)",
+"unit": "U/L",
+"type": "number",
+"rangeText": "M: 39 - 308\nF: 26 - 192",
+"low": 39.0,
+"high": 308.0,
+"lowF": 26.0,
+"highF": 192.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Cryptococcus Antigen",
+"method": "AgglutinationMethod",
+"sample": "Serum(lml)/CSF",
+"temperature": "( A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anti Cysticercosis (lgG) Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Urine",
+"method": "Culture&Sensitivity",
+"sample": "Morningmidstream Urinesamplein",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": [
+{
+"name": "Culture and Sensitivity, Urine",
+"unit": "",
+"type": "text",
+"rangeText": "No growth",
+"normal": "No growth",
+"options": [
+"No growth",
+"Growth seen"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Urine (22 Drugs)",
+"method": "Culture&Sensitivity",
+"sample": "MorningmidstreamUrine sampleinsterilecontainer",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": [
+{
+"name": "Culture and Sensitivity, Urine (22 Drugs)",
+"unit": "",
+"type": "text",
+"rangeText": "No growth",
+"normal": "No growth",
+"options": [
+"No growth",
+"Growth seen"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Blood Culture, Aerobic",
+"method": "Culture&Sensitivity",
+"sample": "Blood Na. Heparin - (3 -5ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "5 days",
+"parameters": [
+{
+"name": "Blood Culture, Aerobic",
+"unit": "",
+"type": "text",
+"rangeText": "No growth",
+"normal": "No growth",
+"options": [
+"No growth",
+"Growth seen"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Pleural Fluid",
+"method": "Culture&Sensitivity",
+"sample": "Fluids(3ml)inSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Ascitic Fluid",
+"method": "Culture&Sensitivity",
+"sample": "Fluids(3ml)inSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Bal Fluid",
+"method": "Culture&Sensitivity",
+"sample": "Fluids(3ml)inSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "49hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Pericardial Fluid",
+"method": "Culture&Sensitivity",
+"sample": "Fluids(3ml)inSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "50hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Peritoneal Fluid",
+"method": "Culture&Sensitivity",
+"sample": "Fluids(3ml)inSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "51hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Synovial Fluid",
+"method": "Culture&Sensitivity",
+"sample": "Fluids(3ml)inSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "51hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Ear Swab",
+"method": "Culture&Sensitivity",
+"sample": "Swabinsterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Eye Swab",
+"method": "Culture&Sensitivity",
+"sample": "Swabinsterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Miscellaneous",
+"method": "Culture&Sensitivity",
+"sample": "Specimeninsterile Container",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Nasal Swab",
+"method": "Culture&Sensitivity",
+"sample": "Swabinsterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Pus",
+"method": "Culture&Sensitivity",
+"sample": "PusinSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Semen",
+"method": "Culture&Sensitivity",
+"sample": "Semen inSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Sputum",
+"method": "Culture&Sensitivity",
+"sample": "Sputum(2ml)in SterileContainer",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Throat Swab",
+"method": "Culture&Sensitivity",
+"sample": "SwabinSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Aerobic, Vaginal Swab",
+"method": "Culture&Sensitivity",
+"sample": "SwabinSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Culture and Sensitivity, Any Swab",
+"method": "Culture&Sensitivity",
+"sample": "Fluids(3ml)inSterile Container",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cytology -Fluids",
+"method": "Microscopy",
+"sample": "AnyFluids(3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cytology -FNAC",
+"method": "AirDried/Fixed Slides",
+"sample": "FNAC",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cytology -PAP",
+"method": "AirDried/Fixed Slides",
+"sample": "PAPSmear",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cytomegalovirus (CMV) Antibody IgG, Serum",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cytomegalovirus (CMV) Antibody IgM, Serum",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cytomegalovirus DNA PCR",
+"method": "RealTimePCR",
+"sample": "EDTAPlasma/CSF (3",
+"temperature": "m R/F",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cryoglobulins",
+"method": "Biochemical",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cyclosporine",
+"method": "Tandem massspectrometry",
+"sample": "WB -EDTA (3 ml)",
+"temperature": "A/R",
+"schedule": "24&6 ,",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cystatin C, Serum",
+"method": "Nephelometry",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chikungunya virus antibody IgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Chromogranin A, EDTA Plasma",
+"method": "ELISA",
+"sample": "EDTAPlasma(2ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "1, 25 Di Hydroxy Vitamin D3",
+"method": "ELISA",
+"sample": "Serum(I ml)",
+"temperature": "R/F",
+"schedule": "4",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "5-Dihydrotestosterone",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "D-Dimer Quantitative",
+"method": "Chemiluminescence",
+"sample": "Plasma- Na Citrated (1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "D-Dimer Quantitative",
+"unit": "ng/mL FEU",
+"type": "number",
+"rangeText": "< 500",
+"high": 500.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Dehydroepiandrosterone (DHEA)",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Dehydroepiandrosterone Sulphate (DHEAS)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Dehydroepiandrosterone Sulphate (DHEAS)",
+"unit": "mcg/dL",
+"type": "text",
+"rangeText": "Age / sex specific",
+"normal": ""
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Dengue IgG Antibody, ELISA Serum",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Dengue IgM Antibody, ELISA Serum",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Dengue RNA Detection By RT PCR",
+"method": "RealTimePCR",
+"sample": "WB -EDTA/Serum (3ml)",
+"temperature": "R",
+"schedule": "3",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Differential Count (DC)",
+"method": "CellCounter/ Microscopy",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Neutrophils",
+"unit": "%",
+"type": "number",
+"rangeText": "40 - 80",
+"low": 40.0,
+"high": 80.0
+},
+{
+"name": "Lymphocytes",
+"unit": "%",
+"type": "number",
+"rangeText": "20 - 40",
+"low": 20.0,
+"high": 40.0
+},
+{
+"name": "Eosinophils",
+"unit": "%",
+"type": "number",
+"rangeText": "1 - 6",
+"low": 1.0,
+"high": 6.0
+},
+{
+"name": "Monocytes",
+"unit": "%",
+"type": "number",
+"rangeText": "2 - 10",
+"low": 2.0,
+"high": 10.0
+},
+{
+"name": "Basophils",
+"unit": "%",
+"type": "number",
+"rangeText": "0 - 1",
+"low": 0.0,
+"high": 1.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Digoxin",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Digoxin",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "0.8 - 2.0 (therapeutic)",
+"low": 0.8,
+"high": 2.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Dopamine",
+"method": "ELISA",
+"sample": "Plasma(! ml)",
+"temperature": "A/R",
+"schedule": "2",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "DRUGS OF ABUSE PANEL 9 DRUGS, SPOT URINE",
+"method": "Immuno Chromotography",
+"sample": "Urine(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Dengue NS1 Ag, Ig G & Ig M Antibody Rapid, Serum",
+"method": "Immuno Chromotography",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Dengue Serology, Elisa",
+"method": "Immuno Chromotography",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Dengue NS1 Ag-ELISA Serum",
+"method": "ELISA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": [
+{
+"name": "Dengue NS1 Ag-ELISA Serum",
+"unit": "",
+"type": "text",
+"rangeText": "Negative",
+"normal": "Negative",
+"options": [
+"Positive",
+"Negative"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Echinococcus (Hydatid Serology) IgG, Serum",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Endomysial Antibody IgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Endomysial Antibody IgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Endomysial Antibody IgA",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Epstein Barr Virus EA IgA",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Epstein Barr Virus EA IgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Epstein Barr Virus EA IgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Epstein Barr Virus VCA IgA",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Epstein-Barr Virus Antibody To Viral Capsid Antigen (Vca) IgG, Serum",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Epstein-Barr Virus Antibody To Viral Capsid Antigen (Vca) IgM, Serum",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Erythrocyte Count (RBC Count)",
+"method": "CellCounter",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Erythrocyte Count (RBC Count)",
+"unit": "million/cumm",
+"type": "number",
+"rangeText": "M: 4.5 - 5.5\nF: 3.8 - 4.8",
+"low": 4.5,
+"high": 5.5,
+"lowF": 3.8,
+"highF": 4.8
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Erythrocyte Sedimentation Rate (ESR)",
+"method": "Westergren'smethod",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Erythrocyte Sedimentation Rate (ESR)",
+"unit": "mm/1st hr",
+"type": "number",
+"rangeText": "M: 0 - 15\nF: 0 - 20",
+"low": 0.0,
+"high": 15.0,
+"lowF": 0.0,
+"highF": 20.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Erythropoietin (EPO), Serum",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Estradiol (E2)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Estradiol (E2)",
+"unit": "pg/mL",
+"type": "text",
+"rangeText": "Age / cycle phase specific",
+"normal": ""
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Estriol, Unconjugated (E3)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Estrogen/Progesterone Receptor (ER/P R)",
+"method": "IHC",
+"sample": "ParaffinBlocks/Tissue in bufferedformalin",
+"temperature": "R",
+"schedule": "1&3&6",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Entamoeba Histolytica(Amoebiasis) Antibody, Serum",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Entamoeba Histolytica Detection",
+"method": "Microscopy",
+"sample": "AnyFluid(Iml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Epstein Barr Virus(EBV) DNA PCR",
+"method": "RealTimePCR",
+"sample": "WBEDTA(3ml)",
+"temperature": "A/R",
+"schedule": "1&4",
+"reportingTime": "10days",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Epinephrine (Adrenaline)",
+"method": "ELISA",
+"sample": "WBEDTAPlasma(2ml)",
+"temperature": "A/R",
+"schedule": "2",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Factor V (Proaccelerin) Activity, Sodium Citarte Whole Blood",
+"method": "Clotting",
+"sample": "CitratedPlasma(1ml)",
+"temperature": "F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Factor V Leiden Mutation",
+"method": "PCR Sequencing ,",
+"sample": "WB EDTA -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "72 hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Factor IX (Antihemophilic B) Activity, Sodium Citrate Plasma",
+"method": "Clotting",
+"sample": "CitratedPlasma(1ml)",
+"temperature": "F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Factor VIII (Anti Haemophilic A) Activity, Sodium Citarte Whole Blood",
+"method": "Clotting",
+"sample": "CitratedPlasma(1ml)",
+"temperature": "F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Ferritin, Serum",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Ferritin, Serum",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "M: 30 - 400\nF: 15 - 150",
+"low": 30.0,
+"high": 400.0,
+"lowF": 15.0,
+"highF": 150.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Fibrinogen (Factor-I), Sodium Citrate Plasma",
+"method": "Clotting",
+"sample": "Plasma-Citrated( I ml)",
+"temperature": "RIF",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Fibrinogen (Factor-I), Sodium Citrate Plasma",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "200 - 400",
+"low": 200.0,
+"high": 400.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Fluid Cell Count",
+"method": "Microscopy",
+"sample": "AnyFliud(5ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Fibrinogen Degradation Product (FDP), Sodium Citrate Plasma",
+"method": "Agglutination",
+"sample": "Plasma Citrated (1ml) -",
+"temperature": "RIF",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Fluid Examination - Routine,",
+"method": "Spectrophotometry/ Microscopy",
+"sample": "CSF (1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Folic Acid (Folate Serum)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "RIF",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Folic Acid (Folate Serum)",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "3.0 - 17.0",
+"low": 3.0,
+"high": 17.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "FSH-Follicle Stimulating Hormone",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "FSH-Follicle Stimulating Hormone",
+"unit": "mIU/mL",
+"type": "text",
+"rangeText": "Age / cycle phase specific",
+"normal": ""
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Fungus Culture",
+"method": "Culture&Identification",
+"sample": "Urine/Swab/Pus/Nail/HAIR/Blo od/Sputum",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "21stday",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Fungal Stain",
+"method": "Microscopy",
+"sample": "Urine/Swab/Pus/Nail/HA/R/Blo od/Snutum/Bodv Fluids/CSF",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Free Light Chains,Urine",
+"method": "Nephelometry",
+"sample": "Urine (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Free Light Chains,Serum",
+"method": "Nephelometry",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Fructosamine, Serum",
+"method": "Biochemical",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "3&6",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Gamma Glutamyl Transferase (GGT)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Gamma Glutamyl Transferase (GGT)",
+"unit": "U/L",
+"type": "number",
+"rangeText": "M: 10 - 71\nF: 6 - 42",
+"low": 10.0,
+"high": 71.0,
+"lowF": 6.0,
+"highF": 42.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Giemsa Stain",
+"method": "Microscopy",
+"sample": "5ml Whole Blood EDTA -",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Globulin",
+"method": "Calculation",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Globulin",
+"unit": "g/dL",
+"type": "number",
+"rangeText": "2.0 - 3.5",
+"low": 2.0,
+"high": 3.5
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Glucose Fasting (FBS), Sodium Fluoride Plasma",
+"method": "Spectrophotometry",
+"sample": "Plasma NaF (1ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Glucose Fasting (FBS), Sodium Fluoride Plasma",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "70 - 100",
+"low": 70.0,
+"high": 100.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Glucose - PLBS",
+"method": "Spectrophotometry",
+"sample": "Plasma NaF (1ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Glucose - PLBS",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "< 140",
+"high": 140.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Glucose - Random",
+"method": "Spectrophotometry",
+"sample": "Plasma NaF (1ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Glucose - Random",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "70 - 140",
+"low": 70.0,
+"high": 140.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "G6PD Quantitative (Glucose 6 PhosphateDehydrogenase)",
+"method": "Spectrophotometry",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Glucose, Urine",
+"method": "Spectrophotometry",
+"sample": "Serum(lml)/Urine(5ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Glucose, Urine",
+"unit": "",
+"type": "text",
+"rangeText": "Nil",
+"normal": "Nil"
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Glucose, Post Lunch urine",
+"method": "Spectrophotometry",
+"sample": "Serum(lml)/Urine(5ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Glucose, Post Lunch urine",
+"unit": "",
+"type": "text",
+"rangeText": "Nil",
+"normal": "Nil"
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Gliadin Antibody lgG",
+"method": "ELISA",
+"sample": "Serum(I ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Glomerular Filtration Rate (GFR)",
+"method": "Spectrophotometry",
+"sample": "Urine(5ml)/Serum(Iml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Glomerular Filtration Rate (GFR)",
+"unit": "mL/min/1.73m2",
+"type": "number",
+"rangeText": "> 90",
+"low": 90.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Gram Stain",
+"method": "GramsStain",
+"sample": "AnySpecimen/Slides",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Growth Hormone (HGH)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Glucose -6 Phosphate Dehydrogenase Gene Mutation",
+"method": "RealTimePCR",
+"sample": "PeripheralBlood(3ml)",
+"temperature": "A/R",
+"schedule": "2",
+"reportingTime": "10 days",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Gastrin",
+"method": "Chemiluminescence",
+"sample": "2mlSerumFasting",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Glycosaminoglycan (GAG)",
+"method": "EIA",
+"sample": "SpotUrine(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "17th Day",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "GAD 65 Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "GAD 65 Antibody",
+"method": "IFA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Gangiloside lgG Antibody",
+"method": "lmmunoblot",
+"sample": "Serum(3ml)",
+"temperature": "A/R",
+"schedule": "Monday",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Gangiloside lgM Antibody",
+"method": "lmmunoblot",
+"sample": "Serum(3ml)",
+"temperature": "A/R",
+"schedule": "Monday",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "5-Hydroxy Indole Acetic Acid (5-HIAA)",
+"method": "Chromatography",
+"sample": "Urine(10ml)&24hrs UrineVolume",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "25-Hydroxy Vitamin D",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": [
+{
+"name": "25-Hydroxy Vitamin D",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "30 - 100",
+"low": 30.0,
+"high": 100.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "HBA1c - Glycosylated Hemoglobin",
+"method": "HPLC",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "HBA1c - Glycosylated Hemoglobin",
+"unit": "%",
+"type": "number",
+"rangeText": "4.0 - 5.6",
+"low": 4.0,
+"high": 5.6
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Haptoglobulin",
+"method": "lmmunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Haptoglobulin",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "30 - 200",
+"low": 30.0,
+"high": 200.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "HER-2/neu",
+"method": "Microscopy/lmmuno Histochemistry",
+"sample": "AnySpecimen/Block",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Helicobacter Pylori lgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Helicobacter Pylori lgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Helicobacter Pylori PCR",
+"method": "RealTimePCR",
+"sample": "Tissue/Blood/St ool",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hemoglobin (Hb%), EDTA Whole Blood",
+"method": "CellCounter",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Hemoglobin (Hb%), EDTA Whole Blood",
+"unit": "g/dL",
+"type": "number",
+"rangeText": "M: 13.0 - 17.0\nF: 12.0 - 15.5",
+"low": 13.0,
+"high": 17.0,
+"lowF": 12.0,
+"highF": 15.5
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Hb Electrophoresis- HPLC, EDTA Whole Blood",
+"method": "HPLC",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis A virus - lgM (HA V- lgM)",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis A virus - Total (HAV Total)",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis B envelope Antibody (Anti HBe)",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis B Envelope Antigen (HBeAg)",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis B surface Antibody Total (Anti HBs)",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis B Virus Genotyping + Viral Load",
+"method": "PCR Sequencing ,",
+"sample": "Serum/Plasma",
+"temperature": "F",
+"schedule": "1&3&5",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis B Surface antigen (HBsAg)",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": [
+{
+"name": "Hepatitis B Surface antigen (HBsAg)",
+"unit": "",
+"type": "text",
+"rangeText": "Non-reactive",
+"normal": "Non-reactive",
+"options": [
+"Reactive",
+"Non-reactive"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "HBV DNA Quantitative (Viral load) RT PCR, EDTA Whole Blood",
+"method": "RealTimePCR",
+"sample": "WB -EDTA Plasma (3ml)",
+"temperature": "F",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HBV DNA Qualitative - RT PCR, EDTA Whole Blood",
+"method": "RealTimePCR",
+"sample": "WB -EDTA Plasma (3ml)",
+"temperature": "F",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HCV RNA Qualitative-RT PCR, EDTA Whole Blood",
+"method": "RealTimePCR",
+"sample": "WB -EDTA Plasma (3ml)",
+"temperature": "F",
+"schedule": "2&4&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HCV RNA Quantitative (Viral load) -RT PCR, EDTA Whole Blood",
+"method": "RealTimePCR",
+"sample": "WB -EDTA Plasma (3ml)",
+"temperature": "F",
+"schedule": "2&4&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HCV RNA Genotype, EDTA Whole Blood",
+"method": "RealTimePCR",
+"sample": "WB -EDTA Plasma (3ml)",
+"temperature": "F",
+"schedule": "2&4&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis C Virus (HCV Antibody)",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": [
+{
+"name": "Hepatitis C Virus (HCV Antibody)",
+"unit": "",
+"type": "text",
+"rangeText": "Non-reactive",
+"normal": "Non-reactive",
+"options": [
+"Reactive",
+"Non-reactive"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis Core Antibody IgM (Anti HBe -1gM)",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis Core Antibody Total (HBeAb- Total)",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis E virus - IgG (HEV lgG)",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis E virus - IgM (HEV lgM)",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Herpes Simplex Virus 1 & 2 lgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Herpes Simplex Virus 1 & 2 lgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Herpes Simplex Virus 1 lgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Herpes Simplex Virus 1 lgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Herpes Simplex Virus 2 lgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Herpes Simplex Virus 2 lgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Herpes Simplex Virus DNA PCR - Qualitative",
+"method": "RealTimePCR",
+"sample": "WB - EDTAICSF/Tissue/Muco salSwab",
+"temperature": "R",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "High Sensitive CRP (hs CRP)",
+"method": "lmmunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HIV - 1 RNA Virus - Quantitative - Viral Load",
+"method": "RealTimePCR",
+"sample": "WB -EDTA Plasma (3ml)",
+"temperature": "R/F",
+"schedule": "2&4&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HIV 1 & 2 Antibody",
+"method": "ELISA/CLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": [
+{
+"name": "HIV 1 & 2 Antibody",
+"unit": "",
+"type": "text",
+"rangeText": "Non-reactive",
+"normal": "Non-reactive",
+"options": [
+"Reactive",
+"Non-reactive"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "HIV Rapid",
+"method": "Stripmethod",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "HIV Rapid",
+"unit": "",
+"type": "text",
+"rangeText": "Non-reactive",
+"normal": "Non-reactive",
+"options": [
+"Reactive",
+"Non-reactive"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "HIV 1 Western Blot",
+"method": "WesternBlot",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HIV DNA PCR, QUALITATIVE",
+"method": "RealTimePCR",
+"sample": "WB -EDTA (3ml)",
+"temperature": "R",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HIV-RNA PCR - Qualitative",
+"method": "RealTimePCR",
+"sample": "WB -EDTA Plasma (3ml)",
+"temperature": "R",
+"schedule": "2&4&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HLA B-27",
+"method": "Flow Cytometry",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Homocysteine",
+"method": "Chemiluminescence",
+"sample": "EDTAPlasma(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Homocysteine",
+"unit": "micromol/L",
+"type": "number",
+"rangeText": "5 - 15",
+"low": 5.0,
+"high": 15.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Human Papilloma Virus PCR",
+"method": "RealTimePCR",
+"sample": "PapSmear/ VaginalSwab/Tissue",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HIV 1 Drug Resistance- Genotyping",
+"method": "RealTimePCR",
+"sample": "EDTAPlasma(3ml)",
+"temperature": "A/R",
+"schedule": "15thofevery",
+"reportingTime": "20thday",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HLA B27 Qualitative PCR",
+"method": "RealTimePCR",
+"sample": "EDTAPlasma(3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hrs",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepacidin",
+"method": "EIA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1st&3rd",
+"reportingTime": "48hrs",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Human Epididymis Protein 4 (HE4), Serum",
+"method": "CMIA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "3&6",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Helicobacter Pylorii IgA",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "13&5 ,",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis B Surface antigen (HBsAg /Rapid)",
+"method": "Immuno Chromotography",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis C Virus (Rapid)",
+"method": "Immuno Chromotography",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Hepatitis C Virus (Rapid)",
+"unit": "",
+"type": "text",
+"rangeText": "Non-reactive",
+"normal": "Non-reactive",
+"options": [
+"Reactive",
+"Non-reactive"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "HIV P24 Antigen",
+"method": "ELFA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HBV Genotyping",
+"method": "PCRsequencing",
+"sample": "Serum/EDTA Plasma(5ml)",
+"temperature": "Frozen",
+"schedule": "6",
+"reportingTime": "96hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hanging Drop for V.cholerae",
+"method": "DarkFieldMicroscopy",
+"sample": "StoolinSterileContainer",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Immunofixation Electrophoresis",
+"method": "Electrophoresis",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Immunofixation Electrophoresis (IFE), Urine",
+"method": "Electrophoresis",
+"sample": "Urine(1ml)&24hrsurine volume",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Immunoglobulin A (IgA)",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Immunoglobulin A (IgA)",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "70 - 400",
+"low": 70.0,
+"high": 400.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Immunoglobulin G (IgG)",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Immunoglobulin G (IgG)",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "700 - 1,600",
+"low": 700.0,
+"high": 1600.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Immunoglobulin M (IgM)",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Immunoglobulin M (IgM)",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "40 - 230",
+"low": 40.0,
+"high": 230.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Immuno Histochemistry Marker (Single)",
+"method": "Microscopy",
+"sample": "Tissue inbuffered formalin/ParaffinBlock",
+"temperature": "A",
+"schedule": "1&3&6",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Infectious Mononucleosis",
+"method": "Agglutination Method",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Insulin-Fasting",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Insulin-Fasting",
+"unit": "microIU/mL",
+"type": "number",
+"rangeText": "2.6 - 24.9",
+"low": 2.6,
+"high": 24.9
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Insulin-postprandial",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Insulin Like Growth Factor(IGF)-1(Somatomedin C), Serum",
+"method": "Chemiluminescence",
+"sample": "Serum(1 ml)",
+"temperature": "R/F",
+"schedule": "2&5",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "iPTH (Intact Parathyroid Hormone)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "iPTH (Intact Parathyroid Hormone)",
+"unit": "pg/mL",
+"type": "number",
+"rangeText": "15 - 65",
+"low": 15.0,
+"high": 65.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Iron",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Iron",
+"unit": "mcg/dL",
+"type": "number",
+"rangeText": "60 - 170",
+"low": 60.0,
+"high": 170.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Iron Binding Capacity - Total (TIBC)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Iron Binding Capacity - Total (TIBC)",
+"unit": "mcg/dL",
+"type": "number",
+"rangeText": "250 - 450",
+"low": 250.0,
+"high": 450.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Ionized Calcium",
+"method": "ISEDirect",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Ionized Calcium",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "1.12 - 1.32",
+"low": 1.12,
+"high": 1.32
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Islet Antigen-2 (IA-2) Autoantibody",
+"method": "ELISA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "3&6",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Insulin-Like Growth Factor Binding Protein-3 (IGFBP-3)",
+"method": "Chemiluminescence",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Interleukin 6",
+"method": "ECLIA",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "1&4",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Intrinsic Factor Antibody IgG, Serum",
+"method": "Immuno Fluorescence",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "3&6",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Islet Cell Antibody",
+"method": "Immuno Fluorescence",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "2",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "JAK2 V617F Mutation Detection",
+"method": "RealTimePCR",
+"sample": "WBEDTA(3ml)",
+"temperature": "A/R",
+"schedule": "12345 , , , , &6",
+"reportingTime": "10days",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Japanese Encephalitis Virus Detection",
+"method": "RealTimePCR",
+"sample": "WBEDTA(3ml)",
+"temperature": "A/R",
+"schedule": "12345 , , , , &6",
+"reportingTime": "5days",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "17-Ketosteroids",
+"method": "Chromatography",
+"sample": "Urine(10ml)&24hrsUrine Volume",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "KOH Examination (Wet Mount)",
+"method": "Microscopy",
+"sample": "Urine/Swab/Pus/Nail/Hair/ Sputum/Bodyfluids/ CSF",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Ketone Bodies - Serum",
+"method": "Enzymatic",
+"sample": "Serum-2 ml",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Ketone Bodies - Urine",
+"method": "Sodium nitroprusside",
+"sample": "Urine(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Ketone Bodies - Urine",
+"unit": "",
+"type": "text",
+"rangeText": "Negative",
+"normal": "Negative",
+"options": [
+"Positive",
+"Negative"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Lactate",
+"method": "Spectrophotometry",
+"sample": "Plasma Fluoride (1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Lactate",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "0.5 - 2.2",
+"low": 0.5,
+"high": 2.2
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Lactate Dehydrogenase (LDH)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Lactate Dehydrogenase (LDH)",
+"unit": "U/L",
+"type": "number",
+"rangeText": "140 - 280",
+"low": 140.0,
+"high": 280.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Lupus Erythromatosus Cells",
+"method": "Microscopy",
+"sample": "WB -Na. Heparin (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Lead",
+"method": "ICPAAS -",
+"sample": "WB -Na. Heparin (3ml)",
+"temperature": "A/R",
+"schedule": "72hours",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Leishmania donovani",
+"method": "Rapid",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Leptospira Antibody lgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Leptospira Antibody lgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Leptospira Detection",
+"method": "Darkfieldmicroscopy",
+"sample": "WE -Heparin (3ml)/Urine (25 ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Leptospira DNA PCR",
+"method": "RealTimePCR",
+"sample": "WB -EDTA/CSF (3ml)",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Lipase",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Lipase",
+"unit": "U/L",
+"type": "number",
+"rangeText": "13 - 60",
+"low": 13.0,
+"high": 60.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Lipoprotein A (Lp A), Serum",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Lithium",
+"method": "ISEDirect",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Lithium",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "0.6 - 1.2 (therapeutic)",
+"low": 0.6,
+"high": 1.2
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Lupus Anticoagulant",
+"method": "Clotting",
+"sample": "Na Citrate Plasma (3 ml) -",
+"temperature": "F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Luteinising Hormone (LH)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Luteinising Hormone (LH)",
+"unit": "mIU/mL",
+"type": "text",
+"rangeText": "Age / cycle phase specific",
+"normal": ""
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Liver-Kidney Microsome (LKM) - I Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Magnesium",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Magnesium",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "1.7 - 2.2",
+"low": 1.7,
+"high": 2.2
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Malarial Falciparum and Vivax Antigen (Parasite V & F)",
+"method": "Immunochromatography",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Malarial Parasite Identification",
+"method": "Microscopy",
+"sample": "Microscopy",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Malarial Parasite Identification",
+"method": "QBCMethod",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Marijuana",
+"method": "Flow Chromatography",
+"sample": "Urine Random (5ml) -",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Mercury",
+"method": "ICPAAS -",
+"sample": "Urine(5ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Metanephrines",
+"method": "ELISA",
+"sample": "Urine(5ml)&24hrsUrine Volume",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Methamphetamine",
+"method": "Flow Chromatography",
+"sample": "Urine(5ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Measles (Rubeola) Antibody lgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Measles (Rubeola) Antibody lgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Measles -PCR",
+"method": "RealTimePCR",
+"sample": "WholeBlood(3ml)",
+"temperature": "R",
+"schedule": "2&5",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Microalbumin",
+"method": "Immunoturbidometry",
+"sample": "Urine Random (5ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Microalbumin",
+"unit": "mg/L",
+"type": "number",
+"rangeText": "< 20",
+"high": 20.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Microfilaria Antigen",
+"method": "Immunochromatography",
+"sample": "WholeBlood(3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Microfilaria Detection By Smear, EDTA Whole Blood",
+"method": "Microscopy",
+"sample": "WB -EDTA(3ml) collected at midnight",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8 hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Mycobacterium Tuberculosis Complex PCR",
+"method": "RealTimePCR",
+"sample": "CSF (1ml)",
+"temperature": "A/R",
+"schedule": "1&3&5",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Mycobacterium Tuberculosis mRNA PCR",
+"method": "RealTimePCR",
+"sample": "Fluids/Tissue/Sputum/Pus(3 ml)",
+"temperature": "A/R",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Myoglobulin",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Metanephrine-Free",
+"method": "ELISA",
+"sample": "EDTAPlasma(2ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Myoglobulin, Urine",
+"method": "Chemical",
+"sample": "UrineRandom(25ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Mumps Virus Antibody IgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Mumps Virus Antibody IgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Mumps- PCR",
+"method": "RealTimePCR",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "MTHFR (Methylenetetrahydrofolate Reductase) Gene Mutation (Homocysteinemia)",
+"method": "RealTimePCR",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "2",
+"reportingTime": "15 days",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Methemoglobin",
+"method": "Chemicalmethod",
+"sample": "WBEDTA(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": [
+{
+"name": "Methemoglobin",
+"unit": "%",
+"type": "number",
+"rangeText": "< 1.5",
+"high": 1.5
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Mucopolysaccharidosis (MPS) Screen, Spot Urine",
+"method": "Biochemical",
+"sample": "SpotUrine(10ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Negative Stain (Indian Ink)",
+"method": "Microscopy",
+"sample": "CSF (1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8 hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Nickel-Urine",
+"method": "ICPMS",
+"sample": "SpotUrine(10m)l",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "96hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Nicotin/Cotinine",
+"method": "ImmunoChromotography",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Nor-epinephrine (NorAdrenaline)",
+"method": "EIA",
+"sample": "EDTAPlasma(2ml)",
+"temperature": "A/R",
+"schedule": "2",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Neuromyelitis optica (NM O)Antibody",
+"method": "ELISA",
+"sample": "Serum (3ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "NMDA Receptor Antibody - IF A",
+"method": "IFA",
+"sample": "Serum(3ml)",
+"temperature": "A/R",
+"schedule": "6",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Nor-Metanephrine - Urine 24H",
+"method": "ELISA",
+"sample": "24hrsUrine(10 ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Nor-Metanephrine-Free Plasma",
+"method": "ELISA",
+"sample": "EDTAPlasma(2ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Opiates Screen, Spot Urine",
+"method": "Flow Chromatography",
+"sample": "Urine Random (5ml) -",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Oral Glucose Tolerance Test (O-GTT)",
+"method": "Spectrophotometry",
+"sample": "Plasma- NaF (3ml) 5 Timed samples",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Osmotic Fragility Test",
+"method": "Spectrophotometry",
+"sample": "WB -Na. Heparin (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Osmolality -Urine",
+"method": "Spectrophotometry (Calculated)",
+"sample": "Urine Random (5ml) -",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Osmolality -Urine",
+"unit": "mOsm/kg",
+"type": "number",
+"rangeText": "50 - 1,200",
+"low": 50.0,
+"high": 1200.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Osmolality -Serum",
+"method": "Spectrophotometry (Calculated)",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Osmolality -Serum",
+"unit": "mOsm/kg",
+"type": "number",
+"rangeText": "275 - 295",
+"low": 275.0,
+"high": 295.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Oxalates",
+"method": "Spectrophotometry",
+"sample": "Urine(5ml)&24hrsUrine Volume",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Oligoclonalbands -CSF",
+"method": "IsoelectricFocusing",
+"sample": "SerumandCSF(2ml)",
+"temperature": "A/R",
+"schedule": "1&4",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "OT Swab Aerobic Culture",
+"method": "AerobicCulture",
+"sample": "OTSWAB",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "OT Swab Anaerobic Culture",
+"method": "AnaerobicCulture",
+"sample": "OTSWAB",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Parietal Cell Antibody (PCA), Serum",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "PAPP-A",
+"method": "Chemiluminescence",
+"sample": "Serum(1 ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Packed Cell Volume",
+"method": "CellCounter",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Packed Cell Volume",
+"unit": "%",
+"type": "number",
+"rangeText": "M: 40 - 50\nF: 36 - 46",
+"low": 40.0,
+"high": 50.0,
+"lowF": 36.0,
+"highF": 46.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Phenobarbitone, Serum",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Phenobarbitone, Serum",
+"unit": "mcg/mL",
+"type": "number",
+"rangeText": "15 - 40 (therapeutic)",
+"low": 15.0,
+"high": 40.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Phenytoin (Eptoin)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Phenytoin (Eptoin)",
+"unit": "mcg/mL",
+"type": "number",
+"rangeText": "10 - 20 (therapeutic)",
+"low": 10.0,
+"high": 20.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Phosphorus",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Phosphorus",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "2.5 - 4.5",
+"low": 2.5,
+"high": 4.5
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Platelet Count",
+"method": "CellCounter/Microscopy",
+"sample": "WB -EDT A (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Platelet Count",
+"unit": "lakh/cumm",
+"type": "number",
+"rangeText": "1.5 - 4.1",
+"low": 1.5,
+"high": 4.1
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Porphobilinogen (PBG)",
+"method": "Chromatography",
+"sample": "Urine(5ml)&24hrsUrine Volume",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Porphobilinogen (qualitative)",
+"method": "Chemical",
+"sample": "Urine Random (5ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Potassium",
+"method": "ISEDirect",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Potassium",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "3.5 - 5.1",
+"low": 3.5,
+"high": 5.1
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Pregnancy Test",
+"method": "Immunochromatography",
+"sample": "Urine Random (5ml) -",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Pregnancy Test",
+"unit": "",
+"type": "text",
+"rangeText": "Negative (non-pregnant)",
+"normal": "Negative (non-pregnant)"
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Procalcitonin",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "F",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": [
+{
+"name": "Procalcitonin",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "< 0.5",
+"high": 0.5
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Progesterone",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Progesterone",
+"unit": "ng/mL",
+"type": "text",
+"rangeText": "Age / cycle phase specific",
+"normal": ""
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Prolactin",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Prolactin",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "M: 4.0 - 15.2\nF: 4.8 - 23.3",
+"low": 4.0,
+"high": 15.2,
+"lowF": 4.8,
+"highF": 23.3
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Prostate Specific Antigen (Free)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Prostate Specific Antigen (Total)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Prostate Specific Antigen (Total)",
+"unit": "ng/mL",
+"type": "number",
+"rangeText": "< 4.0",
+"high": 4.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Protein - 24 hrs Urine",
+"method": "Spectrophotometry",
+"sample": "Urine(5ml)&24hrsUrine Volume",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Protein - 24 hrs Urine",
+"unit": "mg/24 hrs",
+"type": "number",
+"rangeText": "< 150",
+"high": 150.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Protein - Random (Spot)",
+"method": "Spectrophotometry",
+"sample": "Urine Random (5 ml) -",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Protein - Fluids",
+"method": "Spectrophotometry",
+"sample": "AnyFluid(5ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Protein C",
+"method": "ELISA",
+"sample": "CitratedPlasma(1ml)",
+"temperature": "F",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Protein Electrophoresis",
+"method": "Electrophoresis",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Protein S",
+"method": "ELISA",
+"sample": "CitratedPlasma (1ml)",
+"temperature": "F",
+"schedule": "1&3&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Protein Total",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Protein Total",
+"unit": "g/dL",
+"type": "number",
+"rangeText": "6.0 - 8.3",
+"low": 6.0,
+"high": 8.3
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Protein Total with Albumin",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Total",
+"unit": "g/dL",
+"type": "number",
+"rangeText": "6.0 - 8.3",
+"low": 6.0,
+"high": 8.3
+},
+{
+"name": "Albumin",
+"unit": "g/dL",
+"type": "number",
+"rangeText": "3.5 - 5.2",
+"low": 3.5,
+"high": 5.2
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Protein/Creatinine Ratio",
+"method": "Calculation",
+"sample": "Urine(5ml)&24hrsUrine Volume",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Protein/Creatinine Ratio",
+"unit": "mg/mg",
+"type": "number",
+"rangeText": "< 0.2",
+"high": 0.2
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Prothrombin Time (PT)",
+"method": "Clotting",
+"sample": "CitratedPlasma (1ml)",
+"temperature": "F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Prothrombin Time (PT)",
+"unit": "seconds",
+"type": "number",
+"rangeText": "11.0 - 13.5",
+"low": 11.0,
+"high": 13.5
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Pyruvate",
+"method": "Biochemical",
+"sample": "Serum (2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Parietal Cell Antibody (PCA), Serum",
+"method": "IFA",
+"sample": "Serum (1ml)",
+"temperature": "A/R",
+"schedule": "I &3&6",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Parvovirus B 19 Antibody IgG",
+"method": "ELISA",
+"sample": "Serum (2ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Parvovirus B 19 Antibody IgM",
+"method": "ELISA",
+"sample": "Serum (2ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Rapid Plasma Reagin (RPR Test)",
+"method": "Flocculation",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Rapid Plasma Reagin (RPR Test)",
+"unit": "",
+"type": "text",
+"rangeText": "Non-reactive",
+"normal": "Non-reactive",
+"options": [
+"Reactive",
+"Non-reactive"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "RBC Folate",
+"method": "Chemiluminescence",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Reticulocyte Count",
+"method": "Microscopy",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Reticulocyte Count",
+"unit": "%",
+"type": "number",
+"rangeText": "0.5 - 2.5",
+"low": 0.5,
+"high": 2.5
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Renin Activity",
+"method": "Chemiluminescence",
+"sample": "WB -EDTA Plasma (3ml)",
+"temperature": "R/F",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "RH Antibody - Titres",
+"method": "GelTyping/Manual",
+"sample": "WB -EDTA (3 ml) & Serum (I ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "10hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Rheumatic Factor IgG Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Rheumatic Factor IgM Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Rheumatoid Factor (RA test)",
+"method": "Immunoturbidometry/Nephlom etry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Rota Virus Antigen",
+"method": "Agglutination Method",
+"sample": "Stool(!gm)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Rubella Virus - IgG",
+"method": "ELISAICLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Rubella Virus - IgM",
+"method": "ELISAICLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Rubella DNA PCR",
+"method": "RealTimePCR",
+"sample": "WB -EDTA (3ml)",
+"temperature": "R",
+"schedule": "3",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Risk of Ovarian Malignancy Algorithm (ROMA)",
+"method": "CMIA",
+"sample": "Serum (2ml)",
+"temperature": "A/R",
+"schedule": "3&6",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Sm/RNP Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "SCL-70 Antibody",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Semen Analysis",
+"method": "Microscopy",
+"sample": "Semen",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Sex Hormone Binding Globulin (SHBG)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Sickling test",
+"method": "Deoxygenation/Microscopy",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": [
+{
+"name": "Sickling test",
+"unit": "",
+"type": "text",
+"rangeText": "Negative",
+"normal": "Negative",
+"options": [
+"Positive",
+"Negative"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Smear for Fungal Elements",
+"method": "Microscopy",
+"sample": "UrineISwab/Pus/Nail/HA/R/ Sputum/Bodv Fluids/CSF",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Sodium",
+"method": "ISEDirect",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Sodium",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "135 - 145",
+"low": 135.0,
+"high": 145.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Sputum for Malignant Cells",
+"method": "A/RDried/Fixed Slides/H&E method",
+"sample": "Sputum(5ml)/Slides",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Stone Analysis",
+"method": "Chemical",
+"sample": "Stone",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Stool Examination",
+"method": "Microscopy",
+"sample": "Stool",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Stool for Occult Blood",
+"method": "Stripmethod",
+"sample": "Stool",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Stool for Occult Blood",
+"unit": "",
+"type": "text",
+"rangeText": "Negative",
+"normal": "Negative",
+"options": [
+"Positive",
+"Negative"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Selenium, ICP",
+"method": "ICPMS",
+"sample": "Serum(2ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "96hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Serotonin-(5-Hydroxy Tryptamine)",
+"method": "EIA",
+"sample": "Serum (3ml)",
+"temperature": "A",
+"schedule": "1",
+"reportingTime": "96hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Saccharomyces cerevisiae Antibody IgA",
+"method": "EIA",
+"sample": "Serum (2ml)",
+"temperature": "A/R",
+"schedule": "4",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Saccharomyces cerevisiae Antibody IgG",
+"method": "EIA",
+"sample": "Serum (2ml)",
+"temperature": "A/R",
+"schedule": "4",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Saccharomyces cerevisiae Antibody IgM",
+"method": "EIA",
+"sample": "Serum (2ml)",
+"temperature": "A/R",
+"schedule": "4",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Salmonella typhi IgG",
+"method": "ELISA",
+"sample": "Serum (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Salmonella typhi IgM",
+"method": "ELISA",
+"sample": "Serum (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Scrub Typhus Antibody",
+"method": "ImmunoChromotography",
+"sample": "Serum (3ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "TB Gold Quantiferon",
+"method": "ELISA",
+"sample": "Mitogen/Nil/AntigenTubes",
+"temperature": "R",
+"schedule": "2&5",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Testosterone - Free",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Testosterone - Total",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Testosterone - Total",
+"unit": "ng/dL",
+"type": "text",
+"rangeText": "Age / sex specific",
+"normal": ""
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Thrombin Time",
+"method": "Clotting",
+"sample": "CitratedPlasma(1ml)",
+"temperature": "F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Thyroglobulin(TG)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Thyroid Stimulating Hormone (TSH)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Thyroid Stimulating Hormone (TSH)",
+"unit": "microIU/mL",
+"type": "number",
+"rangeText": "0.27 - 4.2",
+"low": 0.27,
+"high": 4.2
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Thyroxine - Free (FT4)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Thyroxine - Free (FT4)",
+"unit": "ng/dL",
+"type": "number",
+"rangeText": "0.93 - 1.7",
+"low": 0.93,
+"high": 1.7
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Thyroxine - Total (T4)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Thyroxine - Total (T4)",
+"unit": "mcg/dL",
+"type": "number",
+"rangeText": "5.1 - 14.1",
+"low": 5.1,
+"high": 14.1
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Thyroxin Binding Globulin (TBG)",
+"method": "Chemiluminescence",
+"sample": "Serum(I ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Tissue Transglutaminase Antibody - IgA",
+"method": "ELISA",
+"sample": "Serum(I ml)",
+"temperature": "A",
+"schedule": "25 .",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Tissue Transglutaminase Antibody - IgG",
+"method": "ELISA",
+"sample": "Serum(I ml)",
+"temperature": "A",
+"schedule": "25 .",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Tissue Transglutaminase Antibody - IgM",
+"method": "ELISA",
+"sample": "Serum(I ml)",
+"temperature": "A",
+"schedule": "25 .",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Tissue Processing (Blocks & Slides)",
+"method": "Processing",
+"sample": "Tissue",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "TLC&DLC",
+"method": "CellCounter/Microscopy",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Total lgE",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Toxoplasma gondii - IgG",
+"method": "ELISAICLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Toxoplasma gondii - IgM",
+"method": "ELISAICLIA",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Toxoplasma DNA PCR",
+"method": "RealTimePCR",
+"sample": "WB -EDTAICSF (3ml)",
+"temperature": "R",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Transferrin",
+"method": "Immunoturbidometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Transferrin",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "200 - 360",
+"low": 200.0,
+"high": 360.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Treponema Palladium Hemagglutination (TPHA)",
+"method": "Agglutination Method",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Treponema Palladium Hemagglutination (TPHA)",
+"unit": "",
+"type": "text",
+"rangeText": "Non-reactive",
+"normal": "Non-reactive",
+"options": [
+"Reactive",
+"Non-reactive"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Triglycerides (TGL)",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Triglycerides (TGL)",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "< 150",
+"high": 150.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Triiodothyronine Free (FT3)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Triiodothyronine Free (FT3)",
+"unit": "pg/mL",
+"type": "number",
+"rangeText": "2.0 - 4.4",
+"low": 2.0,
+"high": 4.4
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Triiodothyronine Total (TT3)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Triiodothyronine Total (TT3)",
+"unit": "ng/dL",
+"type": "number",
+"rangeText": "80 - 200",
+"low": 80.0,
+"high": 200.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Troponin - I",
+"method": "Chemiluminescence",
+"sample": "Serum/WB -EDTA (1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Troponin - T",
+"method": "Chemiluminescence",
+"sample": "Serum/WB -EDTA (1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "TB Gene expert",
+"method": "PCR",
+"sample": "Sputum/CSF/Fluid/tissue",
+"temperature": "A/R",
+"schedule": "13 &5 ,",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Tacrolimus",
+"method": "CMIA",
+"sample": "WBEDTA(3 ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "48hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Tumor Necrosis Factor - alpha",
+"method": "EIA",
+"sample": "Serum(3ml)",
+"temperature": "A/R",
+"schedule": "5",
+"reportingTime": "6thDay",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Urea",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Urea",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "15 - 40",
+"low": 15.0,
+"high": 40.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Uric Acid",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Uric Acid",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "M: 3.5 - 7.2\nF: 2.6 - 6.0",
+"low": 3.5,
+"high": 7.2,
+"lowF": 2.6,
+"highF": 6.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Urinary Cortisol/Creatinine Ratio",
+"method": "Spectrophotometry/CLIA",
+"sample": "Urine(10ml)&24hrsUrine",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "10hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Urine for Chyle",
+"method": "Chemical",
+"sample": "Urine Random (5 ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Urine for Hemosiderin",
+"method": "Pearl'sPrussian Blue",
+"sample": "Urine(5ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Urobilinogen",
+"method": "Biochemical",
+"sample": "SpotUrine 10 ml",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "24hrs",
+"parameters": [
+{
+"name": "Urobilinogen",
+"unit": "EU/dL",
+"type": "number",
+"rangeText": "0.2 - 1.0",
+"low": 0.2,
+"high": 1.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Valporic Acid (Sodium Valproate)",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Valporic Acid (Sodium Valproate)",
+"unit": "mcg/mL",
+"type": "number",
+"rangeText": "50 - 100 (therapeutic)",
+"low": 50.0,
+"high": 100.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Varicella Zoster IgG",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&4",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Varicella Zoster IgM",
+"method": "ELISA",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "1&4",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Syphilis antibodies (VDRL)",
+"method": "Flocculation",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": [
+{
+"name": "Syphilis antibodies (VDRL)",
+"unit": "",
+"type": "text",
+"rangeText": "Non-reactive",
+"normal": "Non-reactive",
+"options": [
+"Reactive",
+"Non-reactive"
+]
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Vitamin - B12",
+"method": "Chemiluminescence",
+"sample": "Serum(1ml)",
+"temperature": "R/F",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "Vitamin - B12",
+"unit": "pg/mL",
+"type": "number",
+"rangeText": "200 - 900",
+"low": 200.0,
+"high": 900.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "VMA (Vanillyl Mandelic Acid)",
+"method": "Column Chromatography",
+"sample": "Urine(5ml)&24hrsUrine",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "VMA (Vanillyl Mandelic Acid) - SPOT",
+"method": "Chemical",
+"sample": "Urine Random (5ml) -",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Vitamin A",
+"method": "HPLC",
+"sample": "Serum/Edta Plasma2ml",
+"temperature": "A/R",
+"schedule": "3&6",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Vitamin Bl",
+"method": "HPLC",
+"sample": "WholeBloodEdta3ml",
+"temperature": "A/R",
+"schedule": "2",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "VitaminB2",
+"method": "HPLC",
+"sample": "WholeBloodEdta3 ml",
+"temperature": "A/R",
+"schedule": "2",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "VitaminB6",
+"method": "HPLC",
+"sample": "WholeBloodEdta3ml",
+"temperature": "A/R",
+"schedule": "5",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Vitamin C",
+"method": "HPLC",
+"sample": "Lithium Heparin Plasma/Seruminfasting2ml",
+"temperature": "A/R",
+"schedule": "1",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Vitamin E",
+"method": "HPLC",
+"sample": "Serum/EdtaPlasma2ml",
+"temperature": "A/R",
+"schedule": "3&6",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Vitamin Kl",
+"method": "HPLC",
+"sample": "Serum inFasting5ml",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "17thDay",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "WBC Count",
+"method": "CellCounter/Microscopy",
+"sample": "WB -EDTA (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": [
+{
+"name": "WBC Count",
+"unit": "/cumm",
+"type": "number",
+"rangeText": "4,000 - 11,000",
+"low": 4000.0,
+"high": 11000.0
+}
+]
+},
+{
+"department": "Laboratory",
+"name": "Weil - Felix Test",
+"method": "Heterophile agglutination",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Widal Test (Slide Test)",
+"method": "SlideAgglutination",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Widal Test (Tube Test)",
+"method": "TubeAgglutination",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "24hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Zeil Nielsen Stain(AFB stain)",
+"method": "ZeilNielsen",
+"sample": "Sputum/Urine/Pus/Stool/CSF /",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Zinc",
+"method": "ICPAAS -",
+"sample": "Serum(1ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "72hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Zinc",
+"method": "Spectrophotometry",
+"sample": "Serum(1ml)",
+"temperature": "A/R",
+"schedule": "Daily",
+"reportingTime": "10hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "SARS COVID 2 RTPCR",
+"method": "RealTimePCR",
+"sample": "NASOPHARYNGEAL/OROPH ARYNGEAL SWAB",
+"temperature": "A",
+"schedule": "DAILY",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "SARS COVID TGG (SPIKE) ANTIBODY",
+"method": "ELISA",
+"sample": "SERUM(1ML)",
+"temperature": "A",
+"schedule": "DAILY",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "SARS COVID IGG ANTIBODY",
+"method": "ELISA",
+"sample": "SERUM(1ML)",
+"temperature": "A",
+"schedule": "DAILY",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "SARS COVID IGG ANTIBODY TITRE",
+"method": "ELISA",
+"sample": "SERUM(1ML)",
+"temperature": "A",
+"schedule": "DAILY",
+"reportingTime": "8hours",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Anaemia Screen: Iron, TIBC, Transferrin and Saturation %, Ferritin, Vit B12, CBC and Reticulocyte count",
+"method": "Cell Counter, CLIA Spectrophotometry, , Microscopy",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "ANAProfile: nRNP/Sm,Anti Sm,Anti -SS-A,Anti SS-B, Scl- 70,PM Scl, Jo-1,Anti Centromere, PCNA , ds- DNA, Nucleosomes, Histones, AMA-M2, Ribosomal Protein.",
+"method": "Immunoblot",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Ante natal Screen: HIV-I&II, HbsAg, VDRL, CBC, Blood Grouping, RBS and CUE",
+"method": "Spectrophotometry, IC Cell counte, , Agglutination, ELISA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Arthoscreen: ASO, CRP, RA, Uric acid",
+"method": "Spectrophotometry, Immunoturbidometry",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Arthritis screen: RF, ASO, ANA, C4, CRP, Calcium, Uric acid , Phosphorous, ALP",
+"method": "Cell Counter, CLIA , Spectrophotometry, Immunoturbidometry",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cardiac Screen: CPK, CK-MB, LDH, SGOT",
+"method": "Spectrophotometry",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Cardiac Screen: CPK, CK-MB, LDH, SGOT Collagen/SLE Profile: ESR, CRP, C3, C4, C-ANCA, P-ANCA, ANA, Ds-DNA",
+"method": "ELISA CLIA Spectrophotometry, , , Immunoturbidometry",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Diabetic Screen: FBS, HBA1C, Microalbumin, Creatinine, albumin/Creatinine Ratio and FUS",
+"method": "Spectrophotometry,CLIA , HPLCIC ,",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Dual marker",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Dual marker Fertility Panel I: LH, FSH and Prolactin",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Fertility Panel I: LH, FSH and Prolactin Fertility Panel II: TSH, E2, LH, FSH and Prolactin",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Fertility Panel II: TSH, E2, LH, FSH and Prolactin Fertility Panel III: TSH, LH, FSH and Prolactin",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Fertility Panel III: TSH, LH, FSH and Prolactin Fertility Panel IV: E2, Testosterone, LH, FSH and Prolactin",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "FEVER BASIC SCREEN: CRP, CUE, ESR, Malaria, Widal and CBC",
+"method": "Cell Counter, Westergren's, Spectrophotometry, Immunoturbidometry",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "FEVER BASIC SCREEN: CRP, CUE, ESR, Malaria, Widal, Dengue IgG, IgM, Chikungunya and CBC",
+"method": "Cell Counter, Westergren's, ELISA Immunoturbidometry",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Hepatitis ABC Screen: Hepatitis A IgM, HbsAg, HCV, LFT",
+"method": "ELISA Spectrophotometry ,",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HIV Monitoring: CD3/CD4/CD8, HIV Viral Load",
+"method": "RTPCR Flow Cytometry ,",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "HIV Monitoring: CD3/CD4/CD8, HIV Viral Load Infectious Screen: HIV, HbsAg, VDRL",
+"method": "ELISA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Infectious Screen: HIV, HbsAg, VDRL Iron Deficiency Profile: Iron, TIBC, Transferrin and Saturation %",
+"method": "Spectrophotometry",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Iron Deficiency Profile-II:IDP-I and Ferritin",
+"method": "Spectrophotometry,CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Iron Deficiency Profile-II:IDP-I and Ferritin Kidney profile",
+"method": "spectrophotometry",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Kidney profile Liver function test",
+"method": "spectrophotometry",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Liver function test liver cancer Profile: AFP, CEA, Ferritin and LFT",
+"method": "Spectrophotometry,CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "liver cancer Profile: AFP, CEA, Ferritin and LFT Menopausal Screen: FSH, LH, E2, FT4 and TSH",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Menopausal Screen: FSH, LH, E2, FT4 and TSH MMR Screen: Mumps, Measels, Rubella IgG",
+"method": "ELISA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "MMR Screen: Mumps, Measels, Rubella IgG Quadruple marker",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Quadruple marker Surgical Profile: CBC, HCV, HbsAg, HIV, RBS, Blood Grouping",
+"method": "Cell Counter, Spectrophotometry, ELISA , Agglutination",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Thrombophilia Profile II: Protein C, Protein, S, Cardiolipin Antibody IgG&IgM, Anti Thrombin-III and Lupus Anti Coagulant",
+"method": "ELISA CLIA Clotting, Turbimetry , ,",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Thyroid Profile I: TSH, T3 and T4",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": [
+{
+"name": "T3 total",
+"unit": "ng/dL",
+"type": "number",
+"rangeText": "80 - 200",
+"low": 80.0,
+"high": 200.0
+},
+{
+"name": "T4 total",
+"unit": "mcg/dL",
+"type": "number",
+"rangeText": "5.1 - 14.1",
+"low": 5.1,
+"high": 14.1
+},
+{
+"name": "TSH",
+"unit": "microIU/mL",
+"type": "number",
+"rangeText": "0.27 - 4.2",
+"low": 0.27,
+"high": 4.2
+}
+],
+"category": "Biochemistry"
+},
+{
+"department": "Laboratory",
+"name": "Thyroid Profile I: TSH, T3 and T4 Thyroid Profile II: TSH, T3, T4, FT3 and FT4",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Thyroid Profile II: TSH, T3, T4, FT3 and FT4 Thyroid Profile III: TSH, FT3 and FT4",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Thyroid Profile III: TSH, FT3 and FT4 Thyroid Profile IV: TSH, T3, T4 and Prolactin",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Thyroid Profile IV: TSH, T3, T4 and Prolactin Torch 10: Toxo, Rubella, CMV, HSV-I, HIV-II IgG and IgM",
+"method": "ELISA CLIA ,",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Torch 8: Toxo, Rubella, CMV, HSV-I&II IgG and IgM",
+"method": "ELISA CLIA ,",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"name": "Torch 8: Toxo, Rubella, CMV, HSV-I&II IgG and IgM Triple marker",
+"method": "CLIA",
+"sample": "",
+"temperature": "",
+"schedule": "",
+"reportingTime": "",
+"parameters": []
+},
+{
+"department": "Laboratory",
+"category": "Clinical Pathology",
+"name": "Complete Urine Examination (CUE)",
+"method": "Strip / Microscopy",
+"sample": "Urine (10ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "4 hours",
+"parameters": [
+{
+"name": "Colour",
+"unit": "",
+"type": "text",
+"normal": "",
+"options": [
+"Pale yellow",
+"Yellow",
+"Dark yellow",
+"Amber",
+"Red",
+"Brown"
+],
+"group": "PHYSICAL EXAMINATION",
+"rangeText": ""
+},
+{
+"name": "Appearance",
+"unit": "",
+"type": "text",
+"normal": "Clear",
+"options": [
+"Clear",
+"Slightly turbid",
+"Turbid"
+],
+"group": "PHYSICAL EXAMINATION",
+"rangeText": "Clear"
+},
+{
+"name": "Reaction / pH",
+"unit": "",
+"type": "number",
+"rangeText": "4.5 - 8.0",
+"group": "PHYSICAL EXAMINATION",
+"low": 4.5,
+"high": 8.0
+},
+{
+"name": "Specific gravity",
+"unit": "",
+"type": "number",
+"rangeText": "1.010 - 1.025",
+"group": "PHYSICAL EXAMINATION",
+"low": 1.01,
+"high": 1.025
+},
+{
+"name": "Proteins",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Trace",
+"+",
+"++",
+"+++",
+"++++"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Nil"
+},
+{
+"name": "Glucose",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Trace",
+"+",
+"++",
+"+++",
+"++++"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Nil"
+},
+{
+"name": "Blood",
+"unit": "",
+"type": "text",
+"normal": "Negative",
+"options": [
+"Negative",
+"Positive"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Negative"
+},
+{
+"name": "Ketone bodies",
+"unit": "",
+"type": "text",
+"normal": "Negative",
+"options": [
+"Negative",
+"Positive"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Negative"
+},
+{
+"name": "Bilirubins",
+"unit": "",
+"type": "text",
+"normal": "Negative",
+"options": [
+"Negative",
+"Positive"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Negative"
+},
+{
+"name": "Urobilinogen",
+"unit": "",
+"type": "text",
+"normal": "Normal",
+"options": [
+"Normal",
+"Increased"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Normal"
+},
+{
+"name": "Nitrate",
+"unit": "",
+"type": "text",
+"normal": "Negative",
+"options": [
+"Negative",
+"Positive"
+],
+"group": "CHEMICAL EXAMINATION",
+"rangeText": "Negative"
+},
+{
+"name": "Pus cells",
+"unit": "/HPF",
+"type": "text",
+"normal": "",
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "0 - 4"
+},
+{
+"name": "Epithelial cells",
+"unit": "/HPF",
+"type": "text",
+"normal": "",
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "0 - 5"
+},
+{
+"name": "RBC cells",
+"unit": "/HPF",
+"type": "text",
+"normal": "",
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "0 - 5"
+},
+{
+"name": "Casts",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Present"
+],
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "Nil"
+},
+{
+"name": "Crystals",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Present"
+],
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "Nil"
+},
+{
+"name": "Others",
+"unit": "",
+"type": "text",
+"normal": "Nil",
+"options": [
+"Nil",
+"Present"
+],
+"group": "MICROSCOPIC EXAMINATION",
+"rangeText": "Nil"
+}
+]
+},
+{
+"department": "Laboratory",
+"category": "Biochemistry",
+"name": "Kidney Function Test (KFT)",
+"method": "Spectrophotometry",
+"sample": "Serum (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8 hours",
+"parameters": [
+{
+"name": "Urea",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "15 - 40",
+"low": 15.0,
+"high": 40.0
+},
+{
+"name": "Creatinine",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "M: 0.7 - 1.3\nF: 0.6 - 1.1",
+"low": 0.7,
+"high": 1.3,
+"lowF": 0.6,
+"highF": 1.1
+},
+{
+"name": "Uric acid",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "M: 3.5 - 7.2\nF: 2.6 - 6.0",
+"low": 3.5,
+"high": 7.2,
+"lowF": 2.6,
+"highF": 6.0
+},
+{
+"name": "Sodium",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "135 - 145",
+"low": 135.0,
+"high": 145.0
+},
+{
+"name": "Potassium",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "3.5 - 5.1",
+"low": 3.5,
+"high": 5.1
+},
+{
+"name": "Chloride",
+"unit": "mmol/L",
+"type": "number",
+"rangeText": "98 - 107",
+"low": 98.0,
+"high": 107.0
+}
+]
+},
+{
+"department": "Laboratory",
+"category": "Biochemistry",
+"name": "Lipid Profile",
+"method": "Spectrophotometry",
+"sample": "Serum (3ml)",
+"temperature": "A",
+"schedule": "Daily",
+"reportingTime": "8 hours",
+"parameters": [
+{
+"name": "Total cholesterol",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "< 200",
+"high": 200.0
+},
+{
+"name": "Triglycerides",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "< 150",
+"high": 150.0
+},
+{
+"name": "HDL cholesterol",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "M: > 40\nF: > 50",
+"low": 40.0,
+"lowF": 50.0
+},
+{
+"name": "LDL cholesterol",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "< 100",
+"high": 100.0
+},
+{
+"name": "VLDL cholesterol",
+"unit": "mg/dL",
+"type": "number",
+"rangeText": "< 30",
+"high": 30.0
+}
+]
+},
+{
+"department": "Radiology",
+"name": "X-Ray Chest PA",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Chest AP",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Abdomen",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Spine (Cervical)",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Spine (Lumbosacral)",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Pelvis",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Knee",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Shoulder",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Hand / Wrist",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Foot / Ankle",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "X-Ray Skull",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "USG Abdomen",
+"method": "Ultrasound",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "USG Pelvis",
+"method": "Ultrasound",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "USG Abdomen and Pelvis",
+"method": "Ultrasound",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "USG KUB",
+"method": "Ultrasound",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "USG Thyroid / Neck",
+"method": "Ultrasound",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "USG Obstetric",
+"method": "Ultrasound",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "USG Breast",
+"method": "Ultrasound",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "Doppler Lower Limb",
+"method": "Ultrasound",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "2D Echo",
+"method": "Ultrasound",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "CT Brain Plain",
+"method": "CT",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "CT Chest",
+"method": "CT",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "CT Abdomen and Pelvis",
+"method": "CT",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "CT PNS",
+"method": "CT",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "HRCT Chest",
+"method": "CT",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "MRI Brain",
+"method": "MRI",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "MRI Spine (Lumbosacral)",
+"method": "MRI",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "MRI Knee",
+"method": "MRI",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "Mammography",
+"method": "Mammography",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+},
+{
+"department": "Radiology",
+"name": "OPG (Dental X-Ray)",
+"method": "X-Ray",
+"sample": "",
+"temperature": "",
+"schedule": "Daily",
+"reportingTime": "Same day",
+"parameters": []
+}
+]

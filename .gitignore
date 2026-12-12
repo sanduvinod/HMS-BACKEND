@@ -1,0 +1,24 @@
+# .NET build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+TestResults/
+*.log
+appsettings.Development.json
+
+# Local developer tools (portable PostgreSQL, data directory)
+.tools/
+
+# Local file storage (uploads made while S3 is not configured). Private data, never committed.
+**/wwwroot/uploads/
+
+# Built packages and local overrides
+deployment-artifacts/
+**/_tout/
+.env*
