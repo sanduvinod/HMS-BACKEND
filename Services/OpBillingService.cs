@@ -231,7 +231,8 @@ public class OpBillingService
         var mode = request.PaymentMode?.Trim() ?? string.Empty;
         if (paid > 0) ValidatePayment(mode, request.PaymentReference);
 
-        var consultingDoctorId = await DoctorIdByNameAsync(targetHospitalId.Value, request.DoctorName);
+        var consultingDoctorId = await DoctorIdFromLinesAsync(targetHospitalId.Value, request.Lines)
+            ?? await DoctorIdByNameAsync(targetHospitalId.Value, request.DoctorName);
         var invoice = new OpInvoice
         {
             Id = Guid.NewGuid(),
@@ -239,7 +240,7 @@ public class OpBillingService
             InvoiceNumber = invoiceNum,
             PatientId = request.PatientId,
             PatientName = patient.FullName,
-            DoctorName = request.DoctorName.Trim(),
+            DoctorName = request.DoctorName.Split('·')[0].Trim(),
             DoctorId = consultingDoctorId,
             DiscountReason = discountReason,
             InvoiceDate = invoiceDate,
@@ -354,10 +355,19 @@ public class OpBillingService
     }
 
     /// <summary>The doctor a typed name refers to, or null when it matches none or more than one (payments then leave the bill unassigned).</summary>
+    /// <summary>The doctor named on the consultation line, when that line carries an id of an active doctor of this hospital.</summary>
+    private async Task<Guid?> DoctorIdFromLinesAsync(Guid hospitalId, List<OpInvoiceLineDto> lines)
+    {
+        var ids = lines.Where(l => l.ConsultationDoctorId.HasValue).Select(l => l.ConsultationDoctorId!.Value).Distinct().ToList();
+        if (ids.Count != 1) return null;
+        return await _context.Doctors.AsNoTracking().Where(d => d.Id == ids[0] && d.HospitalId == hospitalId).Select(d => (Guid?)d.Id).FirstOrDefaultAsync();
+    }
+
     private async Task<Guid?> DoctorIdByNameAsync(Guid hospitalId, string typed)
     {
         static string Key(string? n) { var t = (n ?? "").Trim(); if (t.StartsWith("Dr.", StringComparison.OrdinalIgnoreCase)) t = t[3..]; else if (t.StartsWith("Dr ", StringComparison.OrdinalIgnoreCase)) t = t[3..]; return string.Join(' ', t.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToLowerInvariant(); }
-        var key = Key(typed);
+        // The bill form sends "Dr Name · Speciality"; only the name part identifies the doctor.
+        var key = Key((typed ?? "").Split('·')[0]);
         var doctors = await _context.Doctors.AsNoTracking().Include(d => d.Employee).Where(d => d.HospitalId == hospitalId).ToListAsync();
         var matches = doctors.Where(d => d.Employee != null && Key($"{d.Employee.FirstName} {d.Employee.LastName}") == key).Select(d => d.Id).ToList();
         return matches.Count == 1 ? matches[0] : null;

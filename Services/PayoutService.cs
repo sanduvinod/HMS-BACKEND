@@ -443,6 +443,10 @@ public class PayoutService
         if (remarks.Length > 500) throw AppException.Http(400, new { message = "Remarks can be at most 500 characters." });
 
         await SyncAsync();
+        // The production connection retries transient failures, which only allows transactions started through its execution strategy.
+        var strategy = _db.Database.CreateExecutionStrategy();
+        return await strategy.ExecuteAsync(async () =>
+        {
         await using var tx = await _db.Database.BeginTransactionAsync();
         var pendingQuery = _db.PayoutEntries.Where(e => e.HospitalId == hospitalId && e.RecipientType == type && e.RecipientId == recipientId && e.SettlementId == null);
         if (r.From is { } from) { var f = LocalStartUtc(from); pendingQuery = pendingQuery.Where(e => e.CollectedAtUtc >= f); }
@@ -473,6 +477,7 @@ public class PayoutService
             new { settlement.SettlementNumber, Recipient = settlement.RecipientName, Type = type, settlement.Amount, Mode = mode, Remarks = remarks, Entries = ids.Count });
         await tx.CommitAsync();
         return ToDto(settlement);
+        });
     }
 
     private static PayoutSettlementDto ToDto(PayoutSettlement s) => new()
