@@ -79,7 +79,7 @@ public class AppointmentsService
         return list;
     }
 
-    private static AppointmentDto Map(Appointment a) => ToDto(a);
+    private AppointmentDto Map(Appointment a) => ToDto(a);
 
     public async Task<AppointmentPageDto> GetAppointmentPage(AppointmentListQuery q)
     {
@@ -133,6 +133,62 @@ public class AppointmentsService
         var appt = await (await Scoped()).FirstOrDefaultAsync(a => a.Id == id)
             ?? throw AppException.Http(404, new { message = "Appointment not found" });
         return ToDto(appt);
+    }
+
+    /// <summary>
+    /// Opening the OPD paper of a checked-in patient completes the visit, then returns the paper. A visit that is already completed just returns
+    /// the paper again; one that has not been checked in yet is refused.
+    /// </summary>
+    public async Task<OpdPaperDto> OpenOpdPaper(Guid id)
+    {
+        var appt = await (await Scoped()).AsNoTracking().FirstOrDefaultAsync(a => a.Id == id)
+            ?? throw AppException.Http(404, new { message = "Appointment not found" });
+        if (appt.Status is "Checked in" or "In Consultation") await UpdateStatus(id, "Completed");
+        else if (appt.Status != "Completed") throw AppException.Http(400, new { message = $"Check in the patient before opening the OPD paper (status: {appt.Status})." });
+        return await GetOpdPaper(id);
+    }
+
+    /// <summary>
+    /// The OPD consultation paper of a completed visit: doctor, patient, the vitals taken for this visit (the nurse's record first, then the
+    /// doctor's consultation) and the consultation itself when one was saved. Everything comes from the database.
+    /// </summary>
+    public async Task<OpdPaperDto> GetOpdPaper(Guid id)
+    {
+        var appt = await (await Scoped()).AsNoTracking().FirstOrDefaultAsync(a => a.Id == id)
+            ?? throw AppException.Http(404, new { message = "Appointment not found" });
+        if (appt.Status != "Completed")
+            throw AppException.Http(400, new { message = "The OPD paper is available once the consultation is completed." });
+        var doctor = await _context.Doctors.AsNoTracking().FirstOrDefaultAsync(d => d.Id == appt.DoctorId);
+        var patient = await _context.Patients.AsNoTracking().FirstOrDefaultAsync(p => p.Id == appt.PatientId);
+        var emp = doctor == null ? null : await _context.Employees.AsNoTracking().Where(e => e.Id == doctor.EmployeeId).Select(e => new { e.FirstName, e.LastName }).FirstOrDefaultAsync();
+        var doctorName = emp == null ? appt.DoctorName : $"Dr. {emp.FirstName} {emp.LastName}".Replace("Dr. Dr.", "Dr.").Trim();
+        var vital = await _context.PatientVitals.AsNoTracking().Where(v => v.AppointmentId == id).OrderByDescending(v => v.RecordedAtUtc).FirstOrDefaultAsync();
+        var consult = await _context.ClinicalConsultations.AsNoTracking().Where(c => c.AppointmentId == id && c.Kind == "OPD" || c.AppointmentId == id && c.Kind == null)
+            .OrderByDescending(c => c.UpdatedAtUtc).FirstOrDefaultAsync()
+            ?? await _context.ClinicalConsultations.AsNoTracking().Where(c => c.AppointmentId == id).OrderByDescending(c => c.UpdatedAtUtc).FirstOrDefaultAsync();
+
+        var vitals = new OpdPaperVitalsDto
+        {
+            TemperatureC = vital?.TemperatureC ?? consult?.BodyTemperature, Pulse = vital?.PulseRate ?? consult?.PulseRate,
+            Systolic = vital?.SystolicBp ?? consult?.BloodPressureSystolic, Diastolic = vital?.DiastolicBp ?? consult?.BloodPressureDiastolic,
+            Spo2 = vital?.Spo2 ?? consult?.OxygenSaturation, HeightCm = vital?.HeightCm ?? consult?.HeightCm, WeightKg = vital?.WeightKg ?? consult?.WeightKg,
+        };
+        var medicines = new List<ClinicalMedicineDto>();
+        if (!string.IsNullOrWhiteSpace(consult?.MedicinesJson))
+        {
+            try { medicines = System.Text.Json.JsonSerializer.Deserialize<List<ClinicalMedicineDto>>(consult!.MedicinesJson, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)) ?? new(); }
+            catch (System.Text.Json.JsonException) { }
+        }
+        var address = patient == null ? null : string.Join(", ", new[] { patient.AddressLine1, patient.City, patient.PostalCode }.Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x!.Trim()));
+        return new OpdPaperDto
+        {
+            AppointmentId = appt.Id, TokenNumber = appt.TokenNumber, AppointmentDate = appt.AppointmentDate, AppointmentTime = appt.AppointmentTime, Status = appt.Status,
+            DoctorName = doctorName, DoctorQualification = doctor?.Qualification,
+            DoctorSpecialization = doctor?.Specialization, DoctorRegistrationNo = doctor?.MedicalCouncilRegNo,
+            Uhid = patient?.Uhid ?? string.Empty, PatientName = patient?.FullName ?? appt.PatientName, Phone = patient?.Phone ?? appt.PatientPhone,
+            Gender = patient?.Gender, Dob = patient?.Dob, AgeYears = patient?.AgeYears, Address = string.IsNullOrWhiteSpace(address) ? null : address,
+            Vitals = vitals, ChiefComplaint = consult?.ChiefComplaint, Diagnosis = consult?.Diagnosis, Advice = consult?.Advice, FollowUpDate = consult?.FollowUpDate, Medicines = medicines,
+        };
     }
 
     public async Task<AppointmentDto> BookAppointment(BookAppointmentRequest request)
@@ -227,6 +283,7 @@ public class AppointmentsService
 
         return new AppointmentDto
         {
+            AllowedActions = RowActions.Appointment(appt, _currentUserService, false, DateOnly.FromDateTime(DateTime.Now)),
             Id = appt.Id,
             HospitalId = appt.HospitalId,
             TokenNumber = appt.TokenNumber,
@@ -335,8 +392,9 @@ public class AppointmentsService
         return string.IsNullOrWhiteSpace(existing) ? line : existing + "\n" + line;
     }
 
-    private static AppointmentDto ToDto(Appointment appt) => new()
+    private AppointmentDto ToDto(Appointment appt) => new()
     {
+        AllowedActions = RowActions.Appointment(appt, _currentUserService, appt.InvoiceId.HasValue, DateOnly.FromDateTime(DateTime.Now)),
         Id = appt.Id, HospitalId = appt.HospitalId, TokenNumber = appt.TokenNumber, PatientId = appt.PatientId,
         PatientName = appt.PatientName, PatientPhone = appt.PatientPhone, PatientAge = appt.PatientAge, PatientSex = appt.PatientSex,
         DoctorId = appt.DoctorId, DoctorName = appt.DoctorName, AppointmentDate = appt.AppointmentDate, AppointmentTime = appt.AppointmentTime,

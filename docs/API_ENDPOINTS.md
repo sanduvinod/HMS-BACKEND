@@ -127,6 +127,10 @@ All 139 endpoints of the Galen HMS API, generated from the controller source on 
 | Prescriptions | GET | `/api/v1/pharmacy/prescriptions` | prescriptions.read |
 | Prescriptions | POST | `/api/v1/pharmacy/prescriptions` | prescriptions.create |
 | Prescriptions | PUT | `/api/v1/pharmacy/prescriptions/{id}/dispense` | pharmacy.dispense |
+| Bulk invoice | POST | `/api/v1/invoices/issue/op-invoices` | billing.read |
+| Bulk invoice | POST | `/api/v1/invoices/issue/pharmacy-sales` | pharmacy.dispense |
+| Bulk invoice | POST | `/api/v1/invoices/issue/admissions` | admissions.read |
+| Bulk invoice | POST | `/api/v1/invoices/issue/diagnostic-reports` | lab.read or radiology.read |
 | Rooms | GET | `/api/v1/rooms/tiers` | rooms.read |
 | Rooms | GET | `/api/v1/rooms` | rooms.read |
 | Rooms | POST | `/api/v1/rooms` | rooms.manage |

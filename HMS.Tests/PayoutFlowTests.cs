@@ -38,7 +38,7 @@ public sealed class PayoutFlowTests
             licenceFileKeys = new[] { $"h_{h.HospitalId}/licence.pdf" },
         });
         var doctorId = d.GetProperty("id").GetGuid();
-        var patientId = (await Ok(h.Admin, HttpMethod.Post, "/api/v1/patients", new { fullName = "Payout Patient", gender = "Male", age = 40, phone = "9" + Digits(9), city = "Pune" })).GetProperty("id").GetGuid();
+        var patientId = (await Ok(h.Admin, HttpMethod.Post, "/api/v1/patients", new { fullName = "Payout Patient", title = "Mr.", age = 40, phone = "9" + Digits(9), city = "Pune" })).GetProperty("id").GetGuid();
 
         // The bill form sends the dropdown label, "name · speciality", as the doctor name.
         var inv = await Ok(h.Admin, HttpMethod.Post, "/api/v1/billing/op-invoices", new

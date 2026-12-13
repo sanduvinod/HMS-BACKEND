@@ -29,6 +29,9 @@ public class OpInvoice : BaseEntity, IMustHaveTenant
     public decimal? DiscountPercent { get; set; }
     /// <summary>Money collected at booking beyond this bill's total: held for the patient, to be adjusted or refunded.</summary>
     public decimal AdvanceHeld { get; set; }
+    /// <summary>Set once, by the bulk Invoice action, when this bill's invoice has been generated for printing. Null = not issued.</summary>
+    public DateTime? ReportIssuedAtUtc { get; set; }
+    public string? ReportIssuedBy { get; set; }
 
     public Hospital Hospital { get; set; } = null!;
     public ICollection<OpInvoiceLine> Lines { get; set; } = new List<OpInvoiceLine>();

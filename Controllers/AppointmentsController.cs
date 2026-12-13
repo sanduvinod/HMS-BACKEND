@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -41,6 +41,15 @@ public class AppointmentsController : ControllerBase
     [RequirePermission(Permissions.AppointmentsRead)]
     [HttpGet("{id:guid}")]
     public async Task<ActionResult<AppointmentDto>> GetAppointment(Guid id) => Ok(await _service.GetAppointment(id));
+
+    /// <summary>Opens the paper and completes the visit if the patient is checked in.</summary>
+    [RequirePermission(Permissions.AppointmentsUpdateStatus)]
+    [HttpPost("{id:guid}/opd-paper")]
+    public async Task<ActionResult<OpdPaperDto>> OpenOpdPaper(Guid id) => Ok(await _service.OpenOpdPaper(id));
+
+    [RequirePermission(Permissions.AppointmentsRead)]
+    [HttpGet("{id:guid}/opd-paper")]
+    public async Task<ActionResult<OpdPaperDto>> GetOpdPaper(Guid id) => Ok(await _service.GetOpdPaper(id));
 
     [RequirePermission(Permissions.AppointmentsCreate)]
     [HttpPost]

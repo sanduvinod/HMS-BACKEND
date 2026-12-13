@@ -26,9 +26,9 @@ public sealed class PatientWholeListTests
         }
         return new PatientDto
         {
-            Id = p.Id, HospitalId = p.HospitalId, Uhid = p.Uhid, FullName = p.FullName, Dob = p.Dob, Age = age, Gender = p.Gender,
+            Id = p.Id, HospitalId = p.HospitalId, Uhid = p.Uhid, FullName = p.FullName, Dob = p.Dob, Age = age, Title = p.Title, Gender = p.Gender,
             BloodGroup = p.BloodGroup, Phone = p.Phone, AlternatePhone = p.AlternatePhone, Email = p.Email, NationalId = p.NationalId,
-            Occupation = p.Occupation, ReferredBy = p.ReferredBy, AddressLine1 = p.AddressLine1, City = p.City, PostalCode = p.PostalCode,
+            Occupation = p.Occupation, AddressLine1 = p.AddressLine1, City = p.City, PostalCode = p.PostalCode,
             EmergencyContactName = p.EmergencyContactName, EmergencyContactPhone = p.EmergencyContactPhone,
             RegisteredDate = p.RegisteredDate, IsActive = p.IsActive,
         };
@@ -44,8 +44,8 @@ public sealed class PatientWholeListTests
             foreach (var client in new[] { h.Admin, other.Admin })
             {
                 object body = i % 3 == 0
-                    ? new { fullName = $"Whole Sharma {i}", gender = "Male", dob = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-(20 + i)).AddDays(-i * 11)).ToString("yyyy-MM-dd"), phone = "98" + Random.Shared.NextInt64(10000000, 99999999), city = "Pune", email = $"w{i}@x.test", bloodGroup = "O+" }
-                    : new { fullName = $"Whole Patel {i}", gender = i % 2 == 0 ? "Female" : "Other", age = 5 + i, phone = "97" + Random.Shared.NextInt64(10000000, 99999999), city = (string?)null };
+                    ? new { fullName = $"Whole Sharma {i}", title = "Mr.", gender = "Male", dob = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-(20 + i)).AddDays(-i * 11)).ToString("yyyy-MM-dd"), phone = "98" + Random.Shared.NextInt64(10000000, 99999999), city = "Pune", email = $"w{i}@x.test", bloodGroup = "O+" }
+                    : new { fullName = $"Whole Patel {i}", title = i % 2 == 0 ? "Ms." : "Mrs.", gender = i % 2 == 0 ? "Female" : "Other", age = 5 + i, phone = "97" + Random.Shared.NextInt64(10000000, 99999999), city = (string?)null };
                 var (status, text) = await client.SendAsync(HttpMethod.Post, "/api/v1/patients", body);
                 Assert.True(status is System.Net.HttpStatusCode.Created or System.Net.HttpStatusCode.OK, text);
             }

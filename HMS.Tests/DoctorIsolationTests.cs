@@ -54,7 +54,7 @@ public sealed class DoctorIsolationTests
     }
 
     private async Task<Guid> NewPatient(SeededHospital h, string name) =>
-        (await Ok(h.Admin, HttpMethod.Post, "/api/v1/patients", new { fullName = name, gender = "Male", age = 33, phone = "9" + Digits(9), city = "Pune" })).GetProperty("id").GetGuid();
+        (await Ok(h.Admin, HttpMethod.Post, "/api/v1/patients", new { fullName = name, title = "Mr.", age = 33, phone = "9" + Digits(9), city = "Pune" })).GetProperty("id").GetGuid();
 
     private async Task<Guid> Book(SeededHospital h, Guid patientId, Guid doctorId, string time) =>
         (await Ok(h.Admin, HttpMethod.Post, "/api/v1/appointments", new

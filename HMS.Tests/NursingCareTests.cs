@@ -72,7 +72,7 @@ public sealed partial class NursingCareTests
             NationalId = "234512345678", PanNumber = "ABCDE1234F", BankName = "Test Bank", BankAccountNumber = "123456789012", BankIfsc = "TEST0123456", LicenceFileKeys = new[] { $"h_{hid}/licence.pdf" },
         };
         var doctor = new Doctor { Id = Guid.NewGuid(), HospitalId = hid, EmployeeId = emp.Id, DoctorCode = "D" + tag, Specialization = "General", Qualification = "MBBS", MedicalCouncilRegNo = "R" + tag, SlotDurationMinutes = 15, IsActive = true };
-        Patient P(Guid id, string name) => new() { Id = id, HospitalId = hid, Uhid = "U" + id.ToString("N")[..8], FullName = name, Gender = "Female", Phone = "9111111111", AgeYears = 40, IsActive = true };
+        Patient P(Guid id, string name) => new() { Id = id, HospitalId = hid, Uhid = "U" + id.ToString("N")[..8], FullName = name, Title = "Ms.", Gender = "Female", Phone = "9111111111", AgeYears = 40, IsActive = true };
         var otherPatientId = Guid.NewGuid();
         var ward = new Ward { Id = Guid.NewGuid(), HospitalId = hid, WardCode = "W" + tag, Name = "Ward " + tag, Floor = floorName, GenderType = "Mixed", IsActive = true };
         var ward2 = new Ward { Id = Guid.NewGuid(), HospitalId = hid, WardCode = "X" + tag, Name = "Ward2 " + tag, Floor = "Other " + tag, GenderType = "Mixed", IsActive = true };

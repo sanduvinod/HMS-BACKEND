@@ -48,6 +48,7 @@ public class AppDbContext : DbContext, IAppDbContext
     public DbSet<OpInvoiceLine> OpInvoiceLines => Set<OpInvoiceLine>();
     public DbSet<DiagnosticCatalogTest> DiagnosticCatalogTests => Set<DiagnosticCatalogTest>();
     public DbSet<DiagnosticOrder> DiagnosticOrders => Set<DiagnosticOrder>();
+    public DbSet<ExternalProvider> ExternalProviders => Set<ExternalProvider>();
     public DbSet<OpInvoicePayment> OpInvoicePayments => Set<OpInvoicePayment>();
     public DbSet<MedicineBatch> MedicineBatches => Set<MedicineBatch>();
     public DbSet<NursingEntry> NursingEntries => Set<NursingEntry>();
@@ -273,6 +274,7 @@ public class AppDbContext : DbContext, IAppDbContext
             b.HasIndex(x => new { x.HospitalId, x.CreatedAtUtc });
             b.HasIndex(x => new { x.HospitalId, x.RegisteredDate });
             b.Property(x => x.Uhid).HasMaxLength(50).IsRequired();
+            b.Property(x => x.Title).HasMaxLength(10).IsRequired();
             b.Property(x => x.FullName).HasMaxLength(200).IsRequired();
             b.Property(x => x.Phone).HasMaxLength(25).IsRequired();
 
@@ -1227,6 +1229,21 @@ public class AppDbContext : DbContext, IAppDbContext
             b.HasIndex(x => new { x.HospitalId, x.Department, x.NameKey });
             b.HasIndex(x => x.BaseTestId);
             b.ToTable(t => t.HasCheckConstraint("CK_DiagnosticCatalogTests_Department", "\"Department\" IN ('Laboratory', 'Radiology')"));
+        });
+
+        modelBuilder.Entity<ExternalProvider>(b =>
+        {
+            b.HasKey(x => x.Id);
+            b.HasQueryFilter(x => x.HospitalId == _currentUserService.HospitalId && !x.IsDeleted);
+            b.Property(x => x.Department).HasMaxLength(30).IsRequired();
+            b.Property(x => x.Name).HasMaxLength(200).IsRequired();
+            b.Property(x => x.NameKey).HasMaxLength(200).IsRequired();
+            b.Property(x => x.ContactPerson).HasMaxLength(150);
+            b.Property(x => x.Phone).HasMaxLength(20);
+            b.Property(x => x.Address).HasMaxLength(300);
+            b.HasIndex(x => new { x.HospitalId, x.Department, x.NameKey }).IsUnique().HasFilter("\"IsDeleted\" = false");
+            b.HasOne(x => x.Hospital).WithMany().HasForeignKey(x => x.HospitalId).OnDelete(DeleteBehavior.Restrict);
+            b.ToTable(t => t.HasCheckConstraint("CK_ExternalProviders_Department", "\"Department\" IN ('Laboratory', 'Radiology')"));
         });
 
         modelBuilder.Entity<DiagnosticOrder>(b =>

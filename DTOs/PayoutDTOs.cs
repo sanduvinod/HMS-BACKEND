@@ -49,6 +49,11 @@ public class PayoutRecipientDto
     public string RecipientName { get; set; } = "";
     public int PatientCount { get; set; }
     public int BillCount { get; set; }
+    /// <summary>Net total of the bills this recipient earns on (what the hospital generated).</summary>
+    public decimal GeneratedAmount { get; set; }
+    /// <summary>Money actually collected on those bills so far; it can be less than the generated amount.</summary>
+    public decimal ReceivedAmount { get; set; }
+    /// <summary>The part of the collected money that falls in a category with a share; shares are calculated on this.</summary>
     public decimal BilledAmount { get; set; }
     public decimal RecipientAmount { get; set; }
     public decimal HospitalAmount { get; set; }
@@ -66,7 +71,11 @@ public class PayoutBillDto
     public string PatientName { get; set; } = "";
     public string PatientUhid { get; set; } = "";
     public string PatientType { get; set; } = "OP";
+    public decimal GeneratedAmount { get; set; }
+    public decimal ReceivedAmount { get; set; }
     public decimal BilledAmount { get; set; }
+    public decimal SettledAmount { get; set; }
+    public decimal OutstandingAmount { get; set; }
     public decimal RecipientAmount { get; set; }
     public decimal HospitalAmount { get; set; }
     public string Status { get; set; } = "Pending";
@@ -79,6 +88,8 @@ public class PayoutRecipientDetailDto
 {
     public Guid RecipientId { get; set; }
     public string RecipientName { get; set; } = "";
+    public decimal GeneratedAmount { get; set; }
+    public decimal ReceivedAmount { get; set; }
     public decimal BilledAmount { get; set; }
     public decimal RecipientAmount { get; set; }
     public decimal HospitalAmount { get; set; }
@@ -122,4 +133,18 @@ public class PayoutPageDto<T>
     public int TotalCount { get; set; }
     public int Page { get; set; }
     public int PageSize { get; set; }
+}
+
+/// <summary>Running totals for one referral registration.</summary>
+public class PayoutReferralTotalsDto
+{
+    public Guid? RegistrationId { get; set; }
+    public string RecipientName { get; set; } = "";
+    public decimal GeneratedAmount { get; set; }
+    public decimal ReceivedAmount { get; set; }
+    public decimal BilledAmount { get; set; }
+    public decimal RecipientAmount { get; set; }
+    public decimal HospitalAmount { get; set; }
+    public decimal SettledAmount { get; set; }
+    public decimal OutstandingAmount { get; set; }
 }

@@ -19,7 +19,7 @@ public sealed class RegistrationFeeTests
 
     private static async Task<Guid> PatientAsync(ApiClient c, string phone)
     {
-        var (s, body) = await c.SendAsync(HttpMethod.Post, "/api/v1/patients", new { fullName = "Reg Fee " + Guid.NewGuid().ToString("N")[..6], gender = "Male", age = 30, phone });
+        var (s, body) = await c.SendAsync(HttpMethod.Post, "/api/v1/patients", new { fullName = "Reg Fee " + Guid.NewGuid().ToString("N")[..6], title = "Mr.", age = 30, phone });
         Assert.True(s is HttpStatusCode.Created or HttpStatusCode.OK, body);
         return JsonDocument.Parse(body).RootElement.GetProperty("id").GetGuid();
     }

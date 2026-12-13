@@ -392,8 +392,10 @@ public class PharmacyService
         return (await GetSales()).Single(s => s.Id == sale.Id);
     }
 
-    private static PharmacySaleDto ToDto(PharmacySale s) => new()
+    internal static PharmacySaleDto ToDto(PharmacySale s) => new()
     {
+        AllowedActions = RowActions.PharmacySale(),
+        ReportIssued = s.ReportIssuedAtUtc != null, ReportIssuedAtUtc = s.ReportIssuedAtUtc,
         Id = s.Id, SaleNumber = s.SaleNumber, PatientId = s.PatientId, PatientName = s.PatientName, CustomerPhone = s.CustomerPhone, PrescriptionReference = s.PrescriptionReference,
         Subtotal = s.Subtotal, DiscountAmount = s.DiscountAmount, DiscountReason = s.DiscountReason, Total = s.Total, SoldAtUtc = s.SoldAtUtc, PaymentMode = s.PaymentMode, PaymentReference = s.PaymentReference, SaleType = s.SaleType, AdmissionId = s.AdmissionId,
         Lines = s.Lines.OrderBy(l => l.MedicineName).Select(l => new PharmacySaleLineDto

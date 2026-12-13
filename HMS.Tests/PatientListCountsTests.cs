@@ -30,7 +30,7 @@ public sealed class PatientListCountsTests
             {
                 var (status, body) = await client.SendAsync(HttpMethod.Post, "/api/v1/patients", new
                 {
-                    fullName = $"{Names[i % Names.Length]} {label}{i}", gender = Genders[i % 3], age = 20 + i,
+                    fullName = $"{Names[i % Names.Length]} {label}{i}", title = "Mr.", gender = Genders[i % 3], age = 20 + i,
                     phone = "98" + Random.Shared.NextInt64(10000000, 99999999), city = Cities[i % Cities.Length],
                 });
                 Assert.True(status is System.Net.HttpStatusCode.Created or System.Net.HttpStatusCode.OK, body);

@@ -108,6 +108,12 @@ public sealed class BaselineTransitionTests
             await Exec(db.Connection, "ALTER TABLE \"AdmissionCharges\" DROP COLUMN \"IsAuto\"");
             await Exec(db.Connection, "DROP TABLE \"DiagnosticOrders\"");
             await Exec(db.Connection, "DROP TABLE \"DiagnosticCatalogTests\"");
+            await Exec(db.Connection, "ALTER TABLE \"Patients\" DROP COLUMN \"Title\"");
+            await Exec(db.Connection, "ALTER TABLE \"Patients\" DROP COLUMN \"ReferralDoctorId\", ADD COLUMN \"ReferredBy\" text");
+            await Exec(db.Connection, "ALTER TABLE \"PharmacySales\" DROP COLUMN \"ReportIssuedAtUtc\", DROP COLUMN \"ReportIssuedBy\"");
+            await Exec(db.Connection, "ALTER TABLE \"OpInvoices\" DROP COLUMN \"ReportIssuedAtUtc\", DROP COLUMN \"ReportIssuedBy\"");
+            await Exec(db.Connection, "ALTER TABLE \"Admissions\" DROP COLUMN \"ReportIssuedAtUtc\", DROP COLUMN \"ReportIssuedBy\"");
+            await Exec(db.Connection, "DROP TABLE \"ExternalProviders\"");
             await PretendOldAsync(db.Connection, BaselineTransition.LegacyIds);
 
             await using (var c = Context(db.Connection)) Assert.Equal(BaselineTransition.Outcome.Converted, await BaselineTransition.EnsureAsync(c));
@@ -116,7 +122,7 @@ public sealed class BaselineTransitionTests
 
             await using (var c = Context(db.Connection)) Assert.Equal(BaselineTransition.Outcome.NotNeeded, await BaselineTransition.EnsureAsync(c));
             Assert.Equal(BaselineTransition.BaselineId, await HistoryAsync(db.Connection));
-            await using (var ctx = Context(db.Connection)) Assert.Equal(new[] { "20261209035418_AddHospitalModules", "20261209142003_DropLaboratoryAndRadiology", "20261209155353_LaboratoryAndRadiology", "20261209160953_DiagnosticsWorkflow", "20261209165722_AdmissionBedStays", "20261209174833_AppointmentInvoiceLink", "20261209175808_OpInvoiceAdvanceHeld", "20261209190010_LoginLockoutInDatabase", "20261211210605_CreationsRoleTemplates", "20261211212743_DoctorShareConfigAndFiles", "20261211213843_ReferralDoctorFeesIdentityDocs", "20261212090000_PatientRegistration", "20261212100000_NursingCareWorkflow", "20261212110000_PatientAssignments", "20261212120000_DoctorPatientAssignments", "20261212130000_DoctorWorkspace", "20261212140000_RegisterPatientLink", "20261212150000_SyncPayoutsAndWorkspaceSchema" }, (await ctx.Database.GetPendingMigrationsAsync()).ToArray());
+            await using (var ctx = Context(db.Connection)) Assert.Equal(new[] { "20261209035418_AddHospitalModules", "20261209142003_DropLaboratoryAndRadiology", "20261209155353_LaboratoryAndRadiology", "20261209160953_DiagnosticsWorkflow", "20261209165722_AdmissionBedStays", "20261209174833_AppointmentInvoiceLink", "20261209175808_OpInvoiceAdvanceHeld", "20261209190010_LoginLockoutInDatabase", "20261211210605_CreationsRoleTemplates", "20261211212743_DoctorShareConfigAndFiles", "20261211213843_ReferralDoctorFeesIdentityDocs", "20261212090000_PatientRegistration", "20261212100000_NursingCareWorkflow", "20261212110000_PatientAssignments", "20261212120000_DoctorPatientAssignments", "20261212130000_DoctorWorkspace", "20261212140000_RegisterPatientLink", "20261212150000_SyncPayoutsAndWorkspaceSchema", "20261212200000_PatientTitle", "20261212210000_ReferralDoctorLink", "20261213000000_ReportIssued", "20261213000100_ReportIssuedDiagnostics", "20261213010000_ExternalProviders", "20261213020000_PatientGenderKept" }, (await ctx.Database.GetPendingMigrationsAsync()).ToArray());
 
             await MigrateAsync(db.Connection);
             Assert.Equal(before, await Exec(db.Connection, "SELECT md5(string_agg(h::text, ',' ORDER BY \"Id\")) FROM \"Hospitals\" h"));

@@ -52,7 +52,7 @@ public class OpBillingService
 
         var list = await query.OrderByDescending(i => i.InvoiceDate).ToListAsync();
 
-        var result = list.Select(i => MapToDto(i)).ToList();
+        var result = list.Select(i => MapToDto(i, _currentUserService)).ToList();
 
         return result;
     }
@@ -109,7 +109,7 @@ public class OpBillingService
 
         return new OpInvoicePageDto
         {
-            Items = rows.Select(MapToDto).ToList(), TotalCount = totalCount, TotalAll = totalAll, PeriodCount = periodCount,
+            Items = rows.Select(r => MapToDto(r, _currentUserService)).ToList(), TotalCount = totalCount, TotalAll = totalAll, PeriodCount = periodCount,
             PeriodBilled = Math.Round(totals?.Billed ?? 0, 2), PeriodCollected = Math.Round(totals?.Collected ?? 0, 2), PeriodDue = Math.Round(totals?.Due ?? 0, 2),
             StatusCounts = statusCounts, Page = page, PageSize = pageSize,
         };
@@ -128,7 +128,7 @@ public class OpBillingService
             throw AppException.Http(404, new { message = "Invoice not found." });
         await _doctors.EnsurePatientAsync(invoice.PatientId);
 
-        return MapToDto(invoice);
+        return MapToDto(invoice, _currentUserService);
     }
 
     public async Task<OpInvoiceDto> CreateInvoice(CreateOpInvoiceRequest request)
@@ -282,7 +282,7 @@ public class OpBillingService
         await _context.SaveChangesAsync();
 
         if (authority != null) await NotifyAuthorityAsync(authority, invoice, patient);
-        return MapToDto(invoice);
+        return MapToDto(invoice, _currentUserService);
     }
 
     public async Task<decimal> GetAdvance(Guid patientId)
@@ -309,7 +309,7 @@ public class OpBillingService
         invoice.AdvanceHeld = 0;
         _audit.Record("opinvoice.advance_refunded", nameof(OpInvoice), invoice.Id.ToString(), new { invoice.InvoiceNumber, Amount = amount, Reason = request.Reason.Trim() });
         await _context.SaveChangesAsync();
-        return MapToDto(invoice);
+        return MapToDto(invoice, _currentUserService);
     }
 
     public async Task<OpInvoiceDto> AddLines(Guid id, AddOpInvoiceLinesRequest request)
@@ -351,7 +351,7 @@ public class OpBillingService
         _audit.Record("opinvoice.services_added", nameof(OpInvoice), invoice.Id.ToString(),
             new { invoice.InvoiceNumber, Services = added.Select(x => $"{x.ItemName} × {x.Quantity}").ToList(), Added = addedTotal, TotalBefore = before, TotalAfter = invoice.NetTotal, invoice.DiscountPercent, Balance = invoice.BalanceDue });
         await _context.SaveChangesAsync();
-        return MapToDto(invoice);
+        return MapToDto(invoice, _currentUserService);
     }
 
     /// <summary>The doctor a typed name refers to, or null when it matches none or more than one (payments then leave the bill unassigned).</summary>
@@ -486,7 +486,7 @@ public class OpBillingService
         _audit.Record("opinvoice.payment", nameof(OpInvoice), invoice.Id.ToString(),
             new { receipt.ReceiptNumber, Amount = request.Amount, Mode = mode, Reference = receipt.PaymentReference, Date = paymentDate.ToString("yyyy-MM-dd"), BalanceBefore = invoice.BalanceDue + request.Amount, BalanceAfter = invoice.BalanceDue });
         await _context.SaveChangesAsync();
-        return MapToDto(invoice);
+        return MapToDto(invoice, _currentUserService);
     }
 
     public static readonly string[] PaymentModes = { "Cash", "UPI", "Card", "Bank transfer" };
@@ -515,10 +515,11 @@ public class OpBillingService
         };
     }
 
-    private static OpInvoiceDto MapToDto(OpInvoice i)
+    internal static OpInvoiceDto MapToDto(OpInvoice i, ICurrentUserService? user = null)
     {
         return new OpInvoiceDto
         {
+            AllowedActions = user == null ? new() : RowActions.OpInvoice(i.BalanceDue, user),
             Id = i.Id,
             HospitalId = i.HospitalId,
             InvoiceNumber = i.InvoiceNumber,
@@ -539,6 +540,7 @@ public class OpBillingService
             DiscountAuthorityName = i.DiscountAuthorityName,
             DiscountPercent = i.DiscountPercent,
             AdvanceHeld = i.AdvanceHeld,
+            ReportIssued = i.ReportIssuedAtUtc != null, ReportIssuedAtUtc = i.ReportIssuedAtUtc,
             Payments = i.Payments.OrderBy(p => p.PaymentDate).ThenBy(p => p.ReceiptNumber).Select(p => new OpReceiptDto
             {
                 Id = p.Id, ReceiptNumber = p.ReceiptNumber, PaymentDate = p.PaymentDate, Amount = p.Amount,

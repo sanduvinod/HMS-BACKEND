@@ -39,6 +39,9 @@ public class PharmacySale : BaseEntity, IMustHaveTenant
     public string PaymentReference { get; set; }
     public string SaleType { get; set; } = "Walk-in";
     public Guid? AdmissionId { get; set; }
+    /// <summary>Set once, by the bulk Invoice action, when this sale's invoice has been generated for printing. Null = not issued.</summary>
+    public DateTime? ReportIssuedAtUtc { get; set; }
+    public string? ReportIssuedBy { get; set; }
 
     public ICollection<PharmacySaleLine> Lines { get; set; } = new List<PharmacySaleLine>();
     public ICollection<PharmacyReturn> Returns { get; set; } = new List<PharmacyReturn>();

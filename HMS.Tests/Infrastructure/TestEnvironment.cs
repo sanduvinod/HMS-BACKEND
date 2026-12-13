@@ -152,7 +152,7 @@ public sealed class TestEnvironment : IAsyncLifetime
         var patientName = $"Zz{label}Patient{suffix}";
         var (pStatus, pBody) = await adminClient.SendAsync(HttpMethod.Post, "/api/v1/patients", new
         {
-            fullName = patientName, gender = "Female", age = 41,
+            fullName = patientName, title = "Ms.", age = 41,
             phone = "9" + Random.Shared.NextInt64(100000000, 999999999),
             city = "Pune",
         });

@@ -64,7 +64,7 @@ public sealed class AnalyticsInsightsTests
         var from = today.AddDays(-9);
         var inCur = today.AddDays(-2);
         var inPrev = today.AddDays(-15);
-        var (ps, pb) = await a.Admin.SendAsync(HttpMethod.Post, "/api/v1/patients", new { fullName = "Zz Second", gender = "Male", age = 30, phone = "9" + Random.Shared.NextInt64(100000000, 999999999), city = "Pune" });
+        var (ps, pb) = await a.Admin.SendAsync(HttpMethod.Post, "/api/v1/patients", new { fullName = "Zz Second", title = "Mr.", age = 30, phone = "9" + Random.Shared.NextInt64(100000000, 999999999), city = "Pune" });
         Assert.True(ps is HttpStatusCode.Created or HttpStatusCode.OK, pb);
         var p2 = JsonDocument.Parse(pb).RootElement.GetProperty("id").GetGuid();
 

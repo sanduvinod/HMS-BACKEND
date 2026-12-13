@@ -21,6 +21,14 @@ public class DiagnosticsController : ControllerBase
     [RequirePermissionAny(Permissions.LabRead, Permissions.RadiologyRead)]
     public async Task<ActionResult<DiagnosticOrderPageDto>> GetPage([FromQuery] DiagnosticOrderQuery query) => Ok(await _service.GetPage(query));
 
+    [HttpGet("dashboard")]
+    [RequirePermissionAny(Permissions.LabRead, Permissions.RadiologyRead)]
+    public async Task<ActionResult<DiagnosticDashboardDto>> Dashboard([FromQuery] string? department) => Ok(await _service.GetDashboard(department));
+
+    [HttpGet("providers")]
+    [RequirePermissionAny(Permissions.LabRead, Permissions.RadiologyRead)]
+    public async Task<ActionResult<System.Collections.Generic.List<ExternalProviderDto>>> Providers([FromQuery] string? department, [FromQuery] string? search) => Ok(await _service.GetProviders(department, search));
+
     [HttpGet("{id:guid}")]
     [RequirePermissionAny(Permissions.LabRead, Permissions.RadiologyRead)]
     public async Task<ActionResult<DiagnosticOrderDto>> Get(Guid id) => Ok(await _service.Get(id));

@@ -38,6 +38,7 @@ public interface IAppDbContext
     DbSet<OpInvoiceLine> OpInvoiceLines { get; }
     DbSet<DiagnosticCatalogTest> DiagnosticCatalogTests { get; }
     DbSet<DiagnosticOrder> DiagnosticOrders { get; }
+    DbSet<ExternalProvider> ExternalProviders { get; }
     DbSet<OpInvoicePayment> OpInvoicePayments { get; }
     DbSet<MedicineBatch> MedicineBatches { get; }
     DbSet<NursingEntry> NursingEntries { get; }

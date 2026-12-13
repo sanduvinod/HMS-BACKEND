@@ -241,6 +241,8 @@ public class PayoutService
 
     private static ReferralDoctor? ReferralOf(Patient patient, List<ReferralDoctor> referrals)
     {
+        // The registration picked at patient creation is linked by id, so renaming the referral doctor later never loses its shares.
+        if (patient.ReferralDoctorId is { } linked) return referrals.FirstOrDefault(r => r.Id == linked);
         var name = patient.RegistrationName?.Trim();
         if (string.IsNullOrEmpty(name)) return null;
         var phone = new string((patient.RegistrationPhone ?? "").Where(char.IsDigit).ToArray());
@@ -274,6 +276,79 @@ public class PayoutService
         if (q.From is { } from) { var f = LocalStartUtc(from); query = query.Where(e => e.CollectedAtUtc >= f); }
         if (q.To is { } to) { var t = LocalStartUtc(to.AddDays(1)); query = query.Where(e => e.CollectedAtUtc < t); }
         return query;
+    }
+
+    /// <summary>
+    /// Per recipient: the net total of the bills their shares come from (generated) and the money collected on those bills so far
+    /// (received). Each bill counts once however many payments or categories it produced.
+    /// </summary>
+    private async Task<Dictionary<Guid, (decimal Generated, decimal Received)>> FiguresByRecipientAsync(IQueryable<PayoutEntry> entries)
+    {
+        var result = new Dictionary<Guid, (decimal Generated, decimal Received)>();
+        void Add(Guid id, decimal g, decimal r) { result.TryGetValue(id, out var x); result[id] = (x.Generated + g, x.Received + r); }
+        var hospitalId = HospitalId;
+
+        var op = entries.Where(e => e.SourceType == "OP").Select(e => new { e.RecipientId, e.SourceId }).Distinct();
+        foreach (var x in await (from s in op join i in _db.OpInvoices.AsNoTracking() on s.SourceId equals i.Id where i.HospitalId == hospitalId
+                                 group i by s.RecipientId into g select new { Id = g.Key, G = g.Sum(i => i.NetTotal), R = g.Sum(i => i.TotalPaid) }).ToListAsync())
+            Add(x.Id, x.G, x.R);
+
+        var ip = entries.Where(e => e.SourceType == "IP").Select(e => new { e.RecipientId, e.SourceId }).Distinct();
+        foreach (var x in await (from s in ip join a in _db.Admissions.AsNoTracking() on s.SourceId equals a.Id where a.HospitalId == hospitalId
+                                 group a by s.RecipientId into g select new { Id = g.Key, G = g.Sum(a => a.NetTotal) }).ToListAsync())
+            Add(x.Id, x.G, 0);
+        foreach (var x in await (from s in ip join p in _db.AdmissionPayments.AsNoTracking() on s.SourceId equals p.AdmissionId where p.HospitalId == hospitalId && p.Amount > 0
+                                 group p by s.RecipientId into g select new { Id = g.Key, R = g.Sum(p => p.Amount) }).ToListAsync())
+            Add(x.Id, 0, x.R);
+
+        var rx = entries.Where(e => e.SourceType == "Pharmacy").Select(e => new { e.RecipientId, e.SourceId }).Distinct();
+        foreach (var x in await (from s in rx join sale in _db.PharmacySales.AsNoTracking() on s.SourceId equals sale.Id where sale.HospitalId == hospitalId
+                                 group sale by s.RecipientId into g select new { Id = g.Key, T = g.Sum(sale => sale.Total) }).ToListAsync())
+            Add(x.Id, x.T, x.T);
+        return result;
+    }
+
+    /// <summary>The same two figures per bill, for the bills of one page.</summary>
+    private async Task<Dictionary<Guid, (decimal Generated, decimal Received)>> FiguresByBillAsync(IEnumerable<(string Type, Guid Id)> bills)
+    {
+        var result = new Dictionary<Guid, (decimal Generated, decimal Received)>();
+        var hospitalId = HospitalId;
+        var list = bills.ToList();
+        var opIds = list.Where(b => b.Type == "OP").Select(b => b.Id).ToList();
+        foreach (var i in await _db.OpInvoices.AsNoTracking().Where(i => i.HospitalId == hospitalId && opIds.Contains(i.Id)).Select(i => new { i.Id, i.NetTotal, i.TotalPaid }).ToListAsync())
+            result[i.Id] = (i.NetTotal, i.TotalPaid);
+        var ipIds = list.Where(b => b.Type == "IP").Select(b => b.Id).ToList();
+        var paid = await _db.AdmissionPayments.AsNoTracking().Where(p => p.HospitalId == hospitalId && p.Amount > 0 && ipIds.Contains(p.AdmissionId))
+            .GroupBy(p => p.AdmissionId).Select(g => new { Id = g.Key, R = g.Sum(p => p.Amount) }).ToDictionaryAsync(x => x.Id, x => x.R);
+        foreach (var a in await _db.Admissions.AsNoTracking().Where(a => a.HospitalId == hospitalId && ipIds.Contains(a.Id)).Select(a => new { a.Id, a.NetTotal }).ToListAsync())
+            result[a.Id] = (a.NetTotal, paid.TryGetValue(a.Id, out var r) ? r : 0);
+        var rxIds = list.Where(b => b.Type == "Pharmacy").Select(b => b.Id).ToList();
+        foreach (var s in await _db.PharmacySales.AsNoTracking().Where(s => s.HospitalId == hospitalId && rxIds.Contains(s.Id)).Select(s => new { s.Id, s.Total }).ToListAsync())
+            result[s.Id] = (s.Total, s.Total);
+        return result;
+    }
+
+    /// <summary>Running totals for one referral registration (zeros when nothing has been billed yet), shown when it is picked at patient creation.</summary>
+    public async Task<PayoutReferralTotalsDto> GetReferralTotals(Guid registrationId)
+    {
+        await ScopeAsync(Referral);
+        var hospitalId = HospitalId;
+        var doctor = await _db.ReferralDoctors.AsNoTracking().FirstOrDefaultAsync(r => r.Id == registrationId && r.HospitalId == hospitalId)
+            ?? throw AppException.Http(404, new { message = "Referral doctor not found." });
+        await SyncAsync();
+        var query = _db.PayoutEntries.AsNoTracking().Where(e => e.HospitalId == hospitalId && e.RecipientType == Referral && e.RecipientId == registrationId);
+        var t = await query.GroupBy(_ => 1).Select(g => new
+        {
+            Billed = g.Sum(e => e.BilledAmount), R = g.Sum(e => e.RecipientAmount), H = g.Sum(e => e.HospitalAmount),
+            Settled = g.Where(e => e.SettlementId != null).Sum(e => e.RecipientAmount), Outstanding = g.Where(e => e.SettlementId == null).Sum(e => e.RecipientAmount),
+        }).FirstOrDefaultAsync();
+        var figures = (await FiguresByRecipientAsync(query)).Values;
+        return new PayoutReferralTotalsDto
+        {
+            RegistrationId = registrationId, RecipientName = doctor.Name,
+            GeneratedAmount = figures.Sum(f => f.Generated), ReceivedAmount = figures.Sum(f => f.Received),
+            BilledAmount = t?.Billed ?? 0, RecipientAmount = t?.R ?? 0, HospitalAmount = t?.H ?? 0, SettledAmount = t?.Settled ?? 0, OutstandingAmount = t?.Outstanding ?? 0,
+        };
     }
 
     public async Task<PayoutSummaryDto> GetSummary(string typeName)
@@ -347,6 +422,7 @@ public class PayoutService
         var rows = await grouped.OrderByDescending(g => g.Outstanding).ThenBy(g => g.RecipientName).Skip((page - 1) * size).Take(size).ToListAsync();
         var ids = rows.Select(r => r.RecipientId).ToList();
         var hospitalId = HospitalId;
+        var figures = await FiguresByRecipientAsync(query.Where(e => ids.Contains(e.RecipientId)));
         var lastSettled = await _db.PayoutSettlements.AsNoTracking().Where(s => s.HospitalId == hospitalId && s.RecipientType == type && ids.Contains(s.RecipientId))
             .GroupBy(s => s.RecipientId).Select(g => new { Id = g.Key, At = g.Max(s => s.SettledAtUtc) }).ToDictionaryAsync(x => x.Id, x => x.At);
         return new PayoutPageDto<PayoutRecipientDto>
@@ -355,6 +431,7 @@ public class PayoutService
             Items = rows.Select(r => new PayoutRecipientDto
             {
                 RecipientId = r.RecipientId, RecipientName = r.RecipientName, PatientCount = r.Patients, BillCount = r.Bills, BilledAmount = r.Billed,
+                GeneratedAmount = figures.TryGetValue(r.RecipientId, out var fg) ? fg.Generated : 0, ReceivedAmount = fg.Received,
                 RecipientAmount = r.Recipient, HospitalAmount = r.Hospital, SettledAmount = r.Settled, OutstandingAmount = r.Outstanding,
                 Status = r.Outstanding > 0 ? "Pending" : "Settled", LastSettledAtUtc = lastSettled.TryGetValue(r.RecipientId, out var at) ? at : null,
             }).ToList(),
@@ -379,6 +456,8 @@ public class PayoutService
         var pageBills = await bills.OrderByDescending(b => b.Last).ThenBy(b => b.SourceId).Skip((page - 1) * size).Take(size).ToListAsync();
         var sourceIds = pageBills.Select(b => b.SourceId).ToList();
         var entries = await query.Where(e => sourceIds.Contains(e.SourceId)).Include(e => e.Settlement).ToListAsync();
+        var billFigures = await FiguresByBillAsync(pageBills.Select(b => (b.SourceType, b.SourceId)));
+        var recipientFigures = (await FiguresByRecipientAsync(query)).Values;
         var result = new List<PayoutBillDto>();
         foreach (var b in pageBills)
         {
@@ -389,14 +468,17 @@ public class PayoutService
             result.Add(new PayoutBillDto
             {
                 BillNumber = first.BillNumber, BillDateUtc = first.BillDateUtc, SourceType = first.SourceType, PatientName = first.PatientName, PatientUhid = first.PatientUhid,
-                PatientType = first.PatientType, BilledAmount = rows.Sum(e => e.BilledAmount), RecipientAmount = rows.Sum(e => e.RecipientAmount), HospitalAmount = rows.Sum(e => e.HospitalAmount),
+                PatientType = first.PatientType,
+                GeneratedAmount = billFigures.TryGetValue(b.SourceId, out var bf) ? bf.Generated : 0, ReceivedAmount = bf.Received,
+                SettledAmount = rows.Where(e => e.SettlementId != null).Sum(e => e.RecipientAmount), OutstandingAmount = rows.Where(e => e.SettlementId == null).Sum(e => e.RecipientAmount),
+                BilledAmount = rows.Sum(e => e.BilledAmount), RecipientAmount = rows.Sum(e => e.RecipientAmount), HospitalAmount = rows.Sum(e => e.HospitalAmount),
                 Status = unsettled ? "Pending" : "Settled", SettledAtUtc = unsettled ? null : settledRow?.SettledAtUtc, SettlementNumber = unsettled ? null : settledRow?.SettlementNumber,
                 Categories = PayoutCalc.Categories.Select(c => Total(c, rows.Where(e => e.Category == c).ToList())).Where(c => c.BilledAmount > 0).ToList(),
             });
         }
         return new PayoutRecipientDetailDto
         {
-            RecipientId = recipientId, RecipientName = name, BilledAmount = totals.Billed, RecipientAmount = totals.R, HospitalAmount = totals.H,
+            RecipientId = recipientId, RecipientName = name, GeneratedAmount = recipientFigures.Sum(f => f.Generated), ReceivedAmount = recipientFigures.Sum(f => f.Received), BilledAmount = totals.Billed, RecipientAmount = totals.R, HospitalAmount = totals.H,
             SettledAmount = totals.Settled, OutstandingAmount = totals.Outstanding, TotalBills = totalBills, Page = page, PageSize = size,
             Categories = await CategoryTotalsAsync(query), Bills = result,
         };

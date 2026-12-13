@@ -37,6 +37,9 @@ public class Admission : BaseEntity, IMustHaveTenant
     public decimal AdvancePaid { get; set; }
     public decimal BalanceDue { get; set; }
     public string? History { get; set; }
+    /// <summary>Set once, by the bulk Invoice action, when the discharged stay's invoice has been generated for printing. Null = not issued.</summary>
+    public DateTime? ReportIssuedAtUtc { get; set; }
+    public string? ReportIssuedBy { get; set; }
 
     public Hospital Hospital { get; set; } = null!;
     public Patient Patient { get; set; } = null!;

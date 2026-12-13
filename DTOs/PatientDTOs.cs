@@ -6,17 +6,20 @@ namespace HMS.Application.DTOs;
 public class CreatePatientRequest
 {
     public string? Uhid { get; set; }
+    /// <summary>Mr., Mrs., Ms. or Master.</summary>
+    public string Title { get; set; }
+    /// <summary>Male, Female, Other or Not specified. Left empty, it follows the title (Mr./Master = Male, Mrs./Ms. = Female).</summary>
+    public string? Gender { get; set; }
     public string FullName { get; set; }
     public DateOnly? Dob { get; set; }
     public int? Age { get; set; }
-    public string Gender { get; set; }
     public string? BloodGroup { get; set; }
     public string Phone { get; set; }
     public string? AlternatePhone { get; set; }
     public string? Email { get; set; }
     public string? NationalId { get; set; }
     public string? Occupation { get; set; }
-    public string? ReferredBy { get; set; }
+    public Guid? RegistrationId { get; set; }
     public string? RegistrationName { get; set; }
     public string? RegistrationPhone { get; set; }
     public string? AddressLine1 { get; set; }
@@ -31,17 +34,18 @@ public class PatientDto
     public Guid Id { get; set; }
     public Guid HospitalId { get; set; }
     public string Uhid { get; set; }
+    public string Title { get; set; }
+    public string Gender { get; set; }
     public string FullName { get; set; }
     public DateOnly? Dob { get; set; }
     public int? Age { get; set; }
-    public string Gender { get; set; }
     public string? BloodGroup { get; set; }
     public string Phone { get; set; }
     public string? AlternatePhone { get; set; }
     public string? Email { get; set; }
     public string? NationalId { get; set; }
     public string? Occupation { get; set; }
-    public string? ReferredBy { get; set; }
+    public Guid? RegistrationId { get; set; }
     public string? RegistrationName { get; set; }
     public string? RegistrationPhone { get; set; }
     public string? AddressLine1 { get; set; }
@@ -59,13 +63,14 @@ public class UpdatePatientRequest
     public DateOnly? Dob { get; set; }
     public int? Age { get; set; }
     public bool ClearDob { get; set; }
+    public string? Title { get; set; }
     public string? Gender { get; set; }
     public string? Phone { get; set; }
     public string? AlternatePhone { get; set; }
     public string? BloodGroup { get; set; }
     public string? NationalId { get; set; }
     public string? Occupation { get; set; }
-    public string? ReferredBy { get; set; }
+    public Guid? RegistrationId { get; set; }
     public string? RegistrationName { get; set; }
     public string? RegistrationPhone { get; set; }
     public string? Email { get; set; }

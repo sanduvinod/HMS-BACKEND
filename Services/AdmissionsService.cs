@@ -63,7 +63,7 @@ public class AdmissionsService
             .OrderByDescending(a => a.AdmissionDate)
             .ToListAsync();
 
-        var result = list.Select(a => MapToDto(a)).ToList();
+        var result = list.Select(a => MapToDto(a, null, null, null, null, _currentUserService)).ToList();
         return result;
     }
 
@@ -130,7 +130,7 @@ public class AdmissionsService
 
         return new AdmissionPageDto
         {
-            Items = ids.Select(id => rows.First(r => r.Id == id)).Select(a => MapToDto(a)).ToList(),
+            Items = ids.Select(id => rows.First(r => r.Id == id)).Select(a => MapToDto(a, null, null, null, null, _currentUserService)).ToList(),
             TotalCount = totalCount, TotalAll = totalAll, PeriodCount = periodCount,
             PeriodBilled = Math.Round(totals?.Billed ?? 0, 2), PeriodCollected = Math.Round(totals?.Collected ?? 0, 2), PeriodDue = Math.Round(totals?.Due ?? 0, 2),
             StatusCounts = statusCounts, Page = page, PageSize = pageSize,
@@ -176,7 +176,7 @@ public class AdmissionsService
         if (a == null)
             throw AppException.Http(404, new { message = "Admission not found." });
 
-        return await WithOrdersAsync(MapToDto(a));
+        return await WithOrdersAsync(MapToDto(a, null, null, null, null, _currentUserService));
     }
 
     public async Task<AdmissionDto> CreateAdmission(CreateAdmissionRequest request)
@@ -305,7 +305,7 @@ public class AdmissionsService
         if (_assignments != null) await _assignments.EnsureAssigned(patient.Id, doctor.Id, PatientDoctorAssignment.Ip, PatientDoctorAssignment.SourceAdmission);
         await _context.SaveChangesAsync();
 
-        return MapToDto(admission, patient, doctor, room, bed);
+        return MapToDto(admission, patient, doctor, room, bed, _currentUserService);
     }
 
     public async Task<AdmissionDto> AddCharge(Guid id, AddAdmissionChargeRequest request)
@@ -365,7 +365,7 @@ public class AdmissionsService
         RecalculateTotals(admission);
 
         await _context.SaveChangesAsync();
-        return await WithOrdersAsync(MapToDto(admission));
+        return await WithOrdersAsync(MapToDto(admission, null, null, null, null, _currentUserService));
     }
 
     public async Task<AdmissionDto> AddPayment(Guid id, AddAdmissionPaymentRequest request)
@@ -411,7 +411,7 @@ public class AdmissionsService
         RecalculateTotals(admission);
 
         await _context.SaveChangesAsync();
-        return MapToDto(admission);
+        return MapToDto(admission, null, null, null, null, _currentUserService);
     }
 
     public async Task<AdmissionDto> CalculateBill(Guid id)
@@ -440,7 +440,7 @@ public class AdmissionsService
         RecalculateTotals(admission);
         await _context.SaveChangesAsync();
 
-        return await WithOrdersAsync(MapToDto(admission));
+        return await WithOrdersAsync(MapToDto(admission, null, null, null, null, _currentUserService));
     }
 
     public async Task<AdmissionDto> DischargePatient(Guid id, bool allowUnpaid = false)
@@ -502,7 +502,7 @@ public class AdmissionsService
         }
 
         await _context.SaveChangesAsync();
-        return MapToDto(admission);
+        return MapToDto(admission, null, null, null, null, _currentUserService);
     }
 
     public async Task<AdmissionDto> TransferPatient(Guid id, TransferAdmissionRequest request)
@@ -590,7 +590,7 @@ public class AdmissionsService
         }
 
         await _context.SaveChangesAsync();
-        return MapToDto(admission, admission.Patient, admission.Doctor, newRoom, newBed);
+        return MapToDto(admission, admission.Patient, admission.Doctor, newRoom, newBed, _currentUserService);
     }
 
     public async Task<AdmissionDto> UpdateCharge(Guid id, Guid chargeId, UpdateAdmissionChargeRequest request)
@@ -612,7 +612,7 @@ public class AdmissionsService
         await ApplyMemberDiscountAsync(admission);
         RecalculateTotals(admission);
         await _context.SaveChangesAsync();
-        return await WithOrdersAsync(MapToDto(admission));
+        return await WithOrdersAsync(MapToDto(admission, null, null, null, null, _currentUserService));
     }
 
     public async Task<AdmissionDto> RemoveCharge(Guid id, Guid chargeId)
@@ -629,7 +629,7 @@ public class AdmissionsService
         await ApplyMemberDiscountAsync(admission);
         RecalculateTotals(admission);
         await _context.SaveChangesAsync();
-        return await WithOrdersAsync(MapToDto(admission));
+        return await WithOrdersAsync(MapToDto(admission, null, null, null, null, _currentUserService));
     }
 
     private async Task<Admission> LoadOpenAsync(Guid id)
@@ -736,7 +736,7 @@ public class AdmissionsService
         return dto;
     }
 
-    private static AdmissionDto MapToDto(Admission a, Patient? p = null, Doctor? d = null, Room? r = null, Bed? b = null)
+    internal static AdmissionDto MapToDto(Admission a, Patient? p = null, Doctor? d = null, Room? r = null, Bed? b = null, ICurrentUserService? user = null)
     {
         var patient = p ?? a.Patient;
         var doctor = d ?? a.Doctor;
@@ -747,6 +747,7 @@ public class AdmissionsService
 
         return new AdmissionDto
         {
+            AllowedActions = user == null ? new() : RowActions.Admission(a.Status, a.BalanceDue, user),
             Id = a.Id,
             HospitalId = a.HospitalId,
             AdmissionNumber = a.AdmissionNumber,
@@ -769,6 +770,7 @@ public class AdmissionsService
             DischargeDate = a.DischargeDate,
             AdmissionReason = a.AdmissionReason,
             Status = a.Status,
+            ReportIssued = a.ReportIssuedAtUtc != null, ReportIssuedAtUtc = a.ReportIssuedAtUtc,
             CalculatedDays = a.CalculatedDays,
             StayDays = a.CalculatedDays,
             BedStays = a.BedStays.OrderBy(x => x.FromUtc).Select(x => new AdmissionBedStayDto

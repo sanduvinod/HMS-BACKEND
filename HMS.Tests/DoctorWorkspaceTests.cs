@@ -57,7 +57,7 @@ public sealed class DoctorWorkspaceTests
         (await Ok(h.Admin, HttpMethod.Post, "/api/v1/billing/services", new { name, category, price, isActive = true })).GetProperty("id").GetGuid();
 
     private async Task<Guid> NewPatient(SeededHospital h, string name) =>
-        (await Ok(h.Admin, HttpMethod.Post, "/api/v1/patients", new { fullName = name, gender = "Male", age = 33, phone = "9" + Digits(9), city = "Pune" })).GetProperty("id").GetGuid();
+        (await Ok(h.Admin, HttpMethod.Post, "/api/v1/patients", new { fullName = name, title = "Mr.", age = 33, phone = "9" + Digits(9), city = "Pune" })).GetProperty("id").GetGuid();
 
     /// <summary>Booked with the fee paid, so the patient is checked in and ready for the doctor.</summary>
     private async Task<Guid> Book(SeededHospital h, Guid patientId, Guid doctorId, string time) =>

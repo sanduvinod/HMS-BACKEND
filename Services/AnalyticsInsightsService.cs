@@ -66,6 +66,22 @@ public class FinancialInsightsDto
     public List<RankedAmountDto>? TopMedicines { get; set; }
 }
 
+/// <summary>Laboratory or Radiology activity in the chosen dates: how many orders, how many are finished or still open, and what was billed.</summary>
+public class DiagnosticDepartmentDto
+{
+    public string Department { get; set; } = string.Empty;
+    /// <summary>Orders raised in the range, not counting cancelled ones.</summary>
+    public int Total { get; set; }
+    /// <summary>Orders whose report is released.</summary>
+    public int Completed { get; set; }
+    /// <summary>Orders still on the way: waiting for payment, sample or result.</summary>
+    public int Pending { get; set; }
+    public int Cancelled { get; set; }
+    /// <summary>OP invoice lines plus IP charges in this department, dated in the range.</summary>
+    public decimal Revenue { get; set; }
+    public List<RankedAmountDto> TopServices { get; set; } = new();
+}
+
 public class AnalyticsFilterDto { public Guid? DoctorId { get; set; } public string? PaymentMode { get; set; } }
 public class DoctorOptionDto { public Guid Id { get; set; } public string Name { get; set; } = string.Empty; }
 
@@ -80,6 +96,8 @@ public class AnalyticsInsightsDto
     public OperationsInsightsDto? Operations { get; set; }
     public StayInsightsDto? Stays { get; set; }
     public FinancialInsightsDto? Financial { get; set; }
+    /// <summary>One entry each for the departments the caller may see (Laboratory, Radiology).</summary>
+    public List<DiagnosticDepartmentDto> Diagnostics { get; set; } = new();
 }
 
 public class AnalyticsInsightsService
@@ -160,7 +178,41 @@ public class AnalyticsInsightsService
         }
         if (canRevenue || canBilling || canPharmacy)
             dto.Financial = await Financial(hid, cur, minutes, monthly, mode, canRevenue, canBilling, canPharmacy, ct);
+        dto.Diagnostics = await DiagnosticsInsights(hid, cur, canBilling, ct);
         return dto;
+    }
+
+    private async Task<List<DiagnosticDepartmentDto>> DiagnosticsInsights(Guid hid, Range r, bool canBilling, CancellationToken ct)
+    {
+        var result = new List<DiagnosticDepartmentDto>();
+        foreach (var department in new[] { "Laboratory", "Radiology" })
+        {
+            if (!_user.Has(department == "Radiology" ? Permissions.RadiologyRead : Permissions.LabRead)) continue;
+            var orders = _db.DiagnosticOrders.AsNoTracking().Where(o => o.HospitalId == hid && o.Department == department && o.CreatedAtUtc >= r.Start && o.CreatedAtUtc < r.End);
+            var byStatus = await orders.GroupBy(o => o.Status).Select(g => new { Status = g.Key, N = g.Count() }).ToListAsync(ct);
+            int Count(Func<string, bool> pick) => byStatus.Where(x => pick(x.Status)).Sum(x => x.N);
+            var item = new DiagnosticDepartmentDto
+            {
+                Department = department,
+                Cancelled = Count(s => s == "Cancelled"),
+                Completed = Count(s => s == "Completed"),
+                Pending = Count(s => s != "Completed" && s != "Cancelled"),
+            };
+            item.Total = item.Completed + item.Pending;
+            if (canBilling)
+            {
+                var opLines = _db.OpInvoiceLines.AsNoTracking().Where(l => l.Category == department)
+                    .Join(_db.OpInvoices.AsNoTracking().Where(i => i.HospitalId == hid && i.InvoiceDate >= r.Start && i.InvoiceDate < r.End), l => l.InvoiceId, i => i.Id, (l, i) => l);
+                var op = await opLines.SumAsync(l => (decimal?)l.LineTotal, ct) ?? 0m;
+                var ip = await _db.AdmissionCharges.AsNoTracking().Where(c => c.HospitalId == hid && c.Category == department && c.ChargeDate >= r.From && c.ChargeDate <= r.To)
+                    .SumAsync(c => (decimal?)c.TotalPrice, ct) ?? 0m;
+                item.Revenue = op + ip;
+                item.TopServices = await opLines.GroupBy(l => l.ItemName).Select(g => new RankedAmountDto { Label = g.Key, Amount = g.Sum(x => x.LineTotal), Count = g.Sum(x => x.Quantity) })
+                    .OrderByDescending(x => x.Amount).ThenBy(x => x.Label).Take(5).ToListAsync(ct);
+            }
+            result.Add(item);
+        }
+        return result;
     }
 
     private readonly record struct Range(DateOnly From, DateOnly To, DateTime Start, DateTime End);

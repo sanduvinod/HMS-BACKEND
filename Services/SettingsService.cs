@@ -116,9 +116,12 @@ public class SettingsService
         if (kind == "JobRole")
         {
             department = (r.Department ?? "").Trim();
+            // The sidebar module is no longer chosen when a role is created (the permissions decide what the user sees); a value sent by an older
+            // client is kept only if it is a real module, and an existing role keeps the module it already has.
             module = (r.Module ?? "").Trim();
-            if (!await _db.HospitalListItems.AnyAsync(i => i.HospitalId == hospitalId && i.Kind == "Department" && i.Name == department) || !Modules.Contains(module))
-                throw AppException.Http(400, new { message = "Choose a department and sidebar module for the job role." });
+            module = Modules.Contains(module) ? module : null;
+            if (!await _db.HospitalListItems.AnyAsync(i => i.HospitalId == hospitalId && i.Kind == "Department" && i.Name == department))
+                throw AppException.Http(400, new { message = "Choose a department for the job role." });
         }
         if (existing != null)
         {
@@ -126,9 +129,9 @@ public class SettingsService
                 throw AppException.Http(409, new { message = "Enter a unique name between 2 and 80 characters." });
             var changes = new List<object>();
             if (!string.Equals(existing.Department, department, StringComparison.Ordinal)) changes.Add(new { Field = "Department", From = existing.Department ?? "—", To = department ?? "—" });
-            if (!string.Equals(existing.Module, module, StringComparison.Ordinal)) changes.Add(new { Field = "Sidebar module", From = existing.Module ?? "—", To = module ?? "—" });
+            if (module != null && !string.Equals(existing.Module, module, StringComparison.Ordinal)) changes.Add(new { Field = "Sidebar module", From = existing.Module ?? "—", To = module });
             existing.Department = department;
-            existing.Module = module;
+            if (module != null) existing.Module = module;
             if (changes.Count > 0) await RecordRoleLink(hospitalId, lower, changes);
             await _db.SaveChangesAsync();
             return await GetLists();
@@ -137,7 +140,7 @@ public class SettingsService
         item.SortOrder = (await _db.HospitalListItems.Where(i => i.HospitalId == hospitalId).Select(i => (int?)i.SortOrder).MaxAsync() ?? 0) + 1;
         _db.HospitalListItems.Add(item);
         if (kind == "JobRole")
-            await RecordRoleLink(hospitalId, lower, new List<object> { new { Field = "Department", From = "—", To = department }, new { Field = "Sidebar module", From = "—", To = module } });
+            await RecordRoleLink(hospitalId, lower, new List<object> { new { Field = "Department", From = "—", To = department } });
         else
             _audit.Record(kind == "Department" ? "department.created" : "category.created", nameof(HospitalListItem), item.Id.ToString(), new { by = _user.Username, changes = new[] { new { Field = "Name", From = "—", To = name } } });
         await _db.SaveChangesAsync();

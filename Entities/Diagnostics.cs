@@ -22,6 +22,21 @@ public class DiagnosticCatalogTest
     public DateTime UpdatedAtUtc { get; set; } = DateTime.UtcNow;
 }
 
+/// <summary>An outside laboratory or imaging centre the hospital sends tests to, registered once and picked again later.</summary>
+public class ExternalProvider : BaseEntity, IMustHaveTenant
+{
+    public Guid HospitalId { get; set; }
+    public string Department { get; set; } = "Laboratory";
+    public string Name { get; set; } = string.Empty;
+    public string NameKey { get; set; } = string.Empty;
+    public string? ContactPerson { get; set; }
+    public string? Phone { get; set; }
+    public string? Address { get; set; }
+    public bool IsActive { get; set; } = true;
+
+    public Hospital Hospital { get; set; } = null!;
+}
+
 public class DiagnosticOrder : BaseEntity, IMustHaveTenant
 {
     public Guid HospitalId { get; set; }
@@ -57,6 +72,9 @@ public class DiagnosticOrder : BaseEntity, IMustHaveTenant
     public string? VerifiedBy { get; set; }
     public string? VerifiedByTitle { get; set; }
     public string? History { get; set; }
+    /// <summary>Set once, by the bulk Invoice action, when the completed report has been generated for printing. Null = not issued.</summary>
+    public DateTime? ReportIssuedAtUtc { get; set; }
+    public string? ReportIssuedBy { get; set; }
 
     public Hospital Hospital { get; set; } = null!;
 }

@@ -125,6 +125,11 @@ public class PaymentsController : ControllerBase
     [RequirePermission(Permissions.DoctorPaymentsRead)]
     public async Task<ActionResult<PayoutRecipientDetailDto>> Detail(string type, Guid id, [FromQuery] PayoutQuery query) => Ok(await _service.GetDetail(type, id, query));
 
+    [HttpGet("recipients/{id:guid}/totals")]
+    [RequirePermission(Permissions.DoctorPaymentsRead)]
+    public async Task<ActionResult<PayoutReferralTotalsDto>> Totals(string type, Guid id) =>
+        string.Equals(type, "referral", StringComparison.OrdinalIgnoreCase) ? Ok(await _service.GetReferralTotals(id)) : NotFound();
+
     [HttpGet("settlements")]
     [RequirePermission(Permissions.DoctorPaymentsRead)]
     public async Task<ActionResult<PayoutPageDto<PayoutSettlementDto>>> Settlements(string type, [FromQuery] PayoutQuery query) => Ok(await _service.GetSettlements(type, query));

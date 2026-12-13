@@ -80,6 +80,7 @@ public static class ServiceExtensions
         services.AddScoped<HMS.Application.Services.OpBillingService>();
         services.AddScoped<HMS.Application.Services.PatientsService>();
         services.AddScoped<HMS.Application.Services.PharmacyService>();
+        services.AddScoped<HMS.Application.Services.BulkInvoiceService>();
         services.AddScoped<HMS.Application.Services.NursingService>();
         services.AddScoped<HMS.Application.Services.NursingCareService>();
         services.AddScoped<HMS.Application.Services.DoctorWorkspaceService>();

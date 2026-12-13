@@ -168,10 +168,121 @@ public class DiagnosticsService
         };
     }
 
+    /// <summary>Services received by a department: Today, Yesterday, Last 7 days and Last 30 days (the last two include today).
+    /// "Received" counts orders that reached the worklist, so orders still held for payment and cancelled orders are left out.</summary>
+    public async Task<DiagnosticDashboardDto> GetDashboard(string? department)
+    {
+        var hid = HospitalId;
+        var dept = string.IsNullOrWhiteSpace(department) ? null : department.Trim();
+        if (dept != null && dept != "Laboratory" && dept != "Radiology") throw AppException.Http(400, new { message = "Choose Laboratory or Radiology." });
+        var departments = VisibleDepartments();
+        if (dept != null) departments = departments.Where(d => d == dept).ToArray();
+        if (departments.Length == 0) throw AppException.Http(403, new { message = "You do not have permission to view this dashboard." });
+
+        var today = DateTime.Now.Date;
+        var from = today.AddDays(-29);
+        var fromUtc = from.ToUniversalTime();
+        var scope = _db.DiagnosticOrders.AsNoTracking().Where(o => o.HospitalId == hid && departments.Contains(o.Department) && o.CreatedAtUtc >= fromUtc
+            && o.Status != AwaitingPaymentStatus && o.Status != "Cancelled");
+        var mine = await _doctors.AssignedPatientIdsAsync();
+        if (mine != null) scope = scope.Where(o => mine.Contains(o.PatientId));
+        var rows = (await scope.Select(o => new { o.CreatedAtUtc, o.Status }).ToListAsync())
+            .Select(o => new { Day = o.CreatedAtUtc.ToLocalTime().Date, Done = o.Status == "Completed" }).ToList();
+
+        DiagnosticPeriodCountDto Period(string key, string label, DateTime start, DateTime end)
+        {
+            var inRange = rows.Where(r => r.Day >= start && r.Day <= end).ToList();
+            var done = inRange.Count(r => r.Done);
+            return new DiagnosticPeriodCountDto { Key = key, Label = label, From = DateOnly.FromDateTime(start), To = DateOnly.FromDateTime(end), Received = inRange.Count, Completed = done, Pending = inRange.Count - done };
+        }
+
+        return new DiagnosticDashboardDto
+        {
+            Department = dept ?? (departments.Length == 1 ? departments[0] : "All"),
+            Today = DateOnly.FromDateTime(today),
+            Periods =
+            {
+                Period("today", "Today", today, today),
+                Period("yesterday", "Yesterday", today.AddDays(-1), today.AddDays(-1)),
+                Period("last7", "Last 7 days", today.AddDays(-6), today),
+                Period("last30", "Last 30 days", from, today),
+            },
+        };
+    }
+
+    private const string AwaitingPaymentStatus = DiagnosticOrdering.AwaitingPayment;
+
+    public async Task<List<ExternalProviderDto>> GetProviders(string? department, string? search)
+    {
+        var hid = HospitalId;
+        var departments = VisibleDepartments();
+        if (!string.IsNullOrWhiteSpace(department)) departments = departments.Where(d => d == department.Trim()).ToArray();
+        if (departments.Length == 0) throw AppException.Http(403, new { message = "You do not have permission to view outside providers." });
+        var q = _db.ExternalProviders.AsNoTracking().Where(p => p.HospitalId == hid && p.IsActive && departments.Contains(p.Department));
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var s = search.Trim().ToLower();
+            q = q.Where(p => p.Name.ToLower().Contains(s) || (p.Phone != null && p.Phone.Contains(s)) || (p.ContactPerson != null && p.ContactPerson.ToLower().Contains(s)));
+        }
+        return (await q.OrderBy(p => p.Name).Take(200).ToListAsync()).Select(ToDto).ToList();
+    }
+
+    private static ExternalProviderDto ToDto(ExternalProvider p) => new() { Id = p.Id, Department = p.Department, Name = p.Name, ContactPerson = p.ContactPerson, Phone = p.Phone, Address = p.Address };
+
+    /// <summary>Finds the provider by name or registers it: the same outside service is never entered twice.</summary>
+    private async Task<ExternalProvider> FindOrRegisterProvider(string department, ExternalProviderRequest req)
+    {
+        var name = (req.Name ?? "").Trim();
+        if (name.Length == 0) throw AppException.Http(400, new { message = "Enter the name of the outside provider." });
+        if (name.Length > 200) throw AppException.Http(400, new { message = "The provider name is too long." });
+        var phone = string.IsNullOrWhiteSpace(req.Phone) ? null : req.Phone.Trim();
+        if (phone != null && (phone.Length > 20 || phone.Any(c => !(char.IsDigit(c) || c is '+' or '-' or ' ' or '(' or ')'))))
+            throw AppException.Http(400, new { message = "Enter a valid phone number." });
+        var contact = string.IsNullOrWhiteSpace(req.ContactPerson) ? null : req.ContactPerson.Trim();
+        var address = string.IsNullOrWhiteSpace(req.Address) ? null : req.Address.Trim();
+        if ((contact?.Length ?? 0) > 150 || (address?.Length ?? 0) > 300) throw AppException.Http(400, new { message = "The contact person or address is too long." });
+        var hid = HospitalId;
+        var key = name.ToLowerInvariant();
+        var existing = await _db.ExternalProviders.FirstOrDefaultAsync(p => p.HospitalId == hid && p.Department == department && p.NameKey == key);
+        if (existing != null)
+        {
+            existing.IsActive = true;
+            return existing;
+        }
+        var created = new ExternalProvider { HospitalId = hid, Department = department, Name = name, NameKey = key, ContactPerson = contact, Phone = phone, Address = address, CreatedBy = _user.Username };
+        _db.ExternalProviders.Add(created);
+        return created;
+    }
+
     public async Task<DiagnosticOrderDto> Get(Guid id)
     {
         var o = await Load(id);
         return (await ToDtos(new List<DiagnosticOrder> { o }, true)).Single();
+    }
+
+    // ---- bulk Invoice button (driven by BulkInvoiceService) ----
+    internal async Task<Dictionary<Guid, string?>> ReportProbe(List<Guid> ids)
+    {
+        var hid = HospitalId; var depts = VisibleDepartments();
+        var q = _db.DiagnosticOrders.AsNoTracking().Where(o => o.HospitalId == hid && ids.Contains(o.Id) && depts.Contains(o.Department));
+        var mine = await _doctors.AssignedPatientIdsAsync();
+        if (mine != null) q = q.Where(o => mine.Contains(o.PatientId));
+        var rows = await q.Select(o => new { o.Id, o.Status, Issued = o.ReportIssuedAtUtc != null }).ToListAsync();
+        return rows.ToDictionary(r => r.Id, r => r.Status != "Completed" ? "The report can be issued only after it is completed." : null);
+    }
+
+    internal async Task<List<Guid>> ReportClaim(List<Guid> ids, DateTime now, string by)
+    {
+        var hid = HospitalId; var depts = VisibleDepartments();
+        await _db.DiagnosticOrders.Where(o => o.HospitalId == hid && ids.Contains(o.Id) && depts.Contains(o.Department) && o.Status == "Completed" && o.ReportIssuedAtUtc == null)
+            .ExecuteUpdateAsync(s => s.SetProperty(o => o.ReportIssuedAtUtc, now).SetProperty(o => o.ReportIssuedBy, by));
+        return await _db.DiagnosticOrders.Where(o => o.HospitalId == hid && ids.Contains(o.Id) && o.ReportIssuedAtUtc == now && o.ReportIssuedBy == by).Select(o => o.Id).ToListAsync();
+    }
+
+    internal async Task<Dictionary<Guid, DiagnosticOrderDto>> ReportLoad(List<Guid> ids)
+    {
+        var rows = await _db.DiagnosticOrders.AsNoTracking().Where(o => ids.Contains(o.Id)).ToListAsync();
+        return (await ToDtos(rows, true)).ToDictionary(d => d.Id);
     }
 
     private async Task<DiagnosticOrder> Load(Guid id)
@@ -211,6 +322,8 @@ public class DiagnosticsService
             var inv = o.InvoiceId.HasValue && invoices.TryGetValue(o.InvoiceId.Value, out var iv) ? iv : null;
             var dto = new DiagnosticOrderDto
             {
+                AllowedActions = RowActions.Diagnostic(o, _user),
+                ReportIssued = o.ReportIssuedAtUtc != null, ReportIssuedAtUtc = o.ReportIssuedAtUtc,
                 Id = o.Id, OrderNumber = o.OrderNumber, Department = o.Department, PatientId = o.PatientId, PatientName = o.PatientName, Uhid = p?.Uhid ?? "", Gender = p?.Gender, AgeYears = age,
                 TestName = o.TestName, Source = o.Source, DoctorName = o.DoctorName, Priority = o.Priority, Status = o.Status, BoxNumber = o.BoxNumber,
                 SampleCollectedAtUtc = o.SampleCollectedAtUtc, CollectedBy = o.CollectedBy, ExternalLabName = o.ExternalLabName, ExternalSentAtUtc = o.ExternalSentAtUtc,
@@ -337,8 +450,17 @@ public class DiagnosticsService
             case "ExternalSent":
                 Require(o, "collect");
                 if (o.Status != "Collected") throw AppException.Http(409, new { message = "Collect the sample before sending it to another laboratory." });
-                if (string.IsNullOrWhiteSpace(req.ExternalLabName)) throw AppException.Http(400, new { message = "Enter the name of the external laboratory or hospital." });
-                o.ExternalLabName = req.ExternalLabName.Trim(); o.ExternalSentAtUtc = DateTime.UtcNow; o.ExternalExpectedOn = req.ExternalExpectedOn;
+                ExternalProvider? provider = null;
+                if (req.ExternalProviderId.HasValue)
+                {
+                    var pid = req.ExternalProviderId.Value; var phid = HospitalId;
+                    provider = await _db.ExternalProviders.FirstOrDefaultAsync(p => p.Id == pid && p.HospitalId == phid && p.Department == o.Department && p.IsActive)
+                        ?? throw AppException.Http(400, new { message = "That outside provider is not registered. Pick one from the list or add a new one." });
+                }
+                else if (req.NewProvider != null) provider = await FindOrRegisterProvider(o.Department, req.NewProvider);
+                else if (!string.IsNullOrWhiteSpace(req.ExternalLabName)) provider = await FindOrRegisterProvider(o.Department, new ExternalProviderRequest { Name = req.ExternalLabName });
+                if (provider == null) throw AppException.Http(400, new { message = "Choose the external laboratory or hospital, or add a new one." });
+                o.ExternalLabName = provider.Name; o.ExternalSentAtUtc = DateTime.UtcNow; o.ExternalExpectedOn = req.ExternalExpectedOn;
                 o.ExternalNote = string.IsNullOrWhiteSpace(req.Note) ? null : req.Note.Trim(); o.ExternalReceivedAtUtc = null; o.Status = "ExternalSent";
                 Log(o, user, "Sent to " + o.ExternalLabName);
                 break;

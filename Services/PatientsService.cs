@@ -48,6 +48,7 @@ public class PatientsService
             FullName = p.FullName,
             Dob = p.Dob,
             Age = age,
+            Title = p.Title,
             Gender = p.Gender,
             BloodGroup = p.BloodGroup,
             Phone = p.Phone,
@@ -55,7 +56,7 @@ public class PatientsService
             Email = p.Email,
             NationalId = p.NationalId,
             Occupation = p.Occupation,
-            ReferredBy = p.ReferredBy,
+            RegistrationId = p.ReferralDoctorId,
             RegistrationName = p.RegistrationName,
             RegistrationPhone = p.RegistrationPhone,
             AddressLine1 = p.AddressLine1,
@@ -100,8 +101,8 @@ public class PatientsService
             .Select(p => new PatientDto
             {
                 Id = p.Id, HospitalId = p.HospitalId, Uhid = p.Uhid, FullName = p.FullName, Dob = p.Dob, Age = p.AgeYears,
-                Gender = p.Gender, BloodGroup = p.BloodGroup, Phone = p.Phone, AlternatePhone = p.AlternatePhone, Email = p.Email,
-                NationalId = p.NationalId, Occupation = p.Occupation, ReferredBy = p.ReferredBy, RegistrationName = p.RegistrationName, RegistrationPhone = p.RegistrationPhone, AddressLine1 = p.AddressLine1,
+                Title = p.Title, Gender = p.Gender, BloodGroup = p.BloodGroup, Phone = p.Phone, AlternatePhone = p.AlternatePhone, Email = p.Email,
+                NationalId = p.NationalId, Occupation = p.Occupation, RegistrationId = p.ReferralDoctorId, RegistrationName = p.RegistrationName, RegistrationPhone = p.RegistrationPhone, AddressLine1 = p.AddressLine1,
                 City = p.City, PostalCode = p.PostalCode, EmergencyContactName = p.EmergencyContactName,
                 EmergencyContactPhone = p.EmergencyContactPhone, RegisteredDate = p.RegisteredDate, IsActive = p.IsActive,
             })
@@ -212,8 +213,12 @@ public class PatientsService
         if (!System.Text.RegularExpressions.Regex.IsMatch(request.Phone.Trim(), @"^\+?[0-9]{7,15}$"))
             throw AppException.Http(400, new { message = "Invalid phone format. Must be 7-15 digits." });
 
-        var allowedGenders = new[] { "Male", "Female", "Other", "Not specified" };
-        if (!allowedGenders.Contains(request.Gender?.Trim() ?? "", StringComparer.OrdinalIgnoreCase))
+        var title = PatientTitles.Normalise(request.Title);
+        if (title == null)
+            throw AppException.Http(400, new { message = "Choose a title: Mr., Mrs., Ms. or Master." });
+        // The title only pre-fills the gender; a gender the user picked themselves (Male, Female, Other) wins.
+        var gender = string.IsNullOrWhiteSpace(request.Gender) ? PatientTitles.GenderOf(title) : PatientTitles.NormaliseGender(request.Gender);
+        if (gender == null)
             throw AppException.Http(400, new { message = "Gender must be Male, Female, Other, or Not specified." });
 
         var dupName = request.FullName.Trim();
@@ -256,6 +261,7 @@ public class PatientsService
         if (uhidExists)
             throw AppException.Http(409, new { message = $"UHID '{uhid}' already exists in this hospital." });
 
+        var referral = await ResolveReferralAsync(hospitalId, request.RegistrationId, request.RegistrationName, request.RegistrationPhone);
         var patient = new Patient
         {
             Id = Guid.NewGuid(),
@@ -264,16 +270,17 @@ public class PatientsService
             FullName = request.FullName.Trim(),
             Dob = request.Dob,
             AgeYears = request.Dob == null ? request.Age : null,
-            Gender = (request.Gender ?? "").Trim(),
+            Title = title,
+            Gender = gender,
             BloodGroup = request.BloodGroup?.Trim(),
             Phone = request.Phone.Trim(),
             AlternatePhone = string.IsNullOrWhiteSpace(request.AlternatePhone) ? null : request.AlternatePhone.Trim(),
             Email = request.Email?.Trim(),
             NationalId = request.NationalId?.Trim(),
             Occupation = request.Occupation?.Trim(),
-            ReferredBy = request.ReferredBy?.Trim(),
-            RegistrationName = string.IsNullOrWhiteSpace(request.RegistrationName) ? null : request.RegistrationName.Trim(),
-            RegistrationPhone = string.IsNullOrWhiteSpace(request.RegistrationName) ? null : request.RegistrationPhone?.Trim(),
+            ReferralDoctorId = referral.Id,
+            RegistrationName = referral.Name,
+            RegistrationPhone = referral.Phone,
             AddressLine1 = request.AddressLine1?.Trim(),
             City = request.City?.Trim(),
             PostalCode = request.PostalCode?.Trim(),
@@ -298,6 +305,28 @@ public class PatientsService
         return ToDto(p);
     }
 
+    /// <summary>
+    /// The registered referral doctor a patient is recorded under. A registration id must name an active registration of this
+    /// hospital and its name and phone are copied from it (the caller's copy is never trusted). Only a name (older clients)
+    /// is matched to a registration by name and phone; an empty value clears the referral.
+    /// </summary>
+    private async Task<(Guid? Id, string? Name, string? Phone)> ResolveReferralAsync(Guid hospitalId, Guid? id, string? name, string? phone)
+    {
+        if (id is { } rid && rid != Guid.Empty)
+        {
+            var doctor = await _context.ReferralDoctors.AsNoTracking().FirstOrDefaultAsync(r => r.Id == rid && r.HospitalId == hospitalId && r.IsActive)
+                ?? throw AppException.Http(400, new { message = "Choose a registered referral doctor from the Registration list." });
+            return (doctor.Id, doctor.Name, string.IsNullOrWhiteSpace(doctor.Phone) ? null : doctor.Phone);
+        }
+        var typed = name?.Trim();
+        if (string.IsNullOrEmpty(typed)) return (null, null, null);
+        var digits = new string((phone ?? "").Where(char.IsDigit).ToArray());
+        var candidates = await _context.ReferralDoctors.AsNoTracking().Where(r => r.HospitalId == hospitalId && r.IsActive && r.Name.ToLower() == typed.ToLower()).ToListAsync();
+        var match = candidates.FirstOrDefault(r => digits.Length == 0 || new string((r.Phone ?? "").Where(char.IsDigit).ToArray()) == digits)
+            ?? throw AppException.Http(400, new { message = "Choose a registered referral doctor from the Registration list." });
+        return (match.Id, match.Name, string.IsNullOrWhiteSpace(match.Phone) ? null : match.Phone);
+    }
+
     public async Task<PatientDto> UpdatePatient(Guid id, UpdatePatientRequest request)
     {
         var patient = await (await HospitalPatients()).FirstOrDefaultAsync(p => p.Id == id);
@@ -316,22 +345,25 @@ public class PatientsService
             patient.Dob = null;
             patient.AgeYears = request.Age;
         }
+        if (request.Title != null)
+        {
+            patient.Title = PatientTitles.Normalise(request.Title)
+                ?? throw AppException.Http(400, new { message = "Choose a title: Mr., Mrs., Ms. or Master." });
+        }
         if (request.Gender != null)
         {
-            var allowedGenders = new[] { "Male", "Female", "Other", "Not specified" };
-            if (!allowedGenders.Contains(request.Gender.Trim(), StringComparer.OrdinalIgnoreCase))
-                throw AppException.Http(400, new { message = "Invalid gender." });
-            patient.Gender = request.Gender.Trim();
+            patient.Gender = PatientTitles.NormaliseGender(request.Gender)
+                ?? throw AppException.Http(400, new { message = "Invalid gender." });
         }
         if (request.BloodGroup != null) patient.BloodGroup = request.BloodGroup.Trim();
         if (request.NationalId != null) patient.NationalId = request.NationalId.Trim();
         if (request.Occupation != null) patient.Occupation = request.Occupation.Trim();
-        if (request.ReferredBy != null) patient.ReferredBy = request.ReferredBy.Trim();
-        if (request.RegistrationName != null)
+        if (request.RegistrationId != null || request.RegistrationName != null)
         {
-            var regName = request.RegistrationName.Trim();
-            patient.RegistrationName = regName.Length == 0 ? null : regName;
-            patient.RegistrationPhone = regName.Length == 0 ? null : request.RegistrationPhone?.Trim();
+            var referral = await ResolveReferralAsync(patient.HospitalId, request.RegistrationId, request.RegistrationName, request.RegistrationPhone);
+            patient.ReferralDoctorId = referral.Id;
+            patient.RegistrationName = referral.Name;
+            patient.RegistrationPhone = referral.Phone;
         }
         if (!string.IsNullOrWhiteSpace(request.Phone))
         {

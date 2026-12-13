@@ -11,6 +11,10 @@ namespace HMS.Infrastructure.Persistence;
 
 public static class BaselineTransition
 {
+    /// <summary>Columns and indexes the baseline had that a later migration removed on purpose (ReferredBy became a referral-doctor link).</summary>
+    private static readonly HashSet<string> ColumnsDroppedLater = new(StringComparer.Ordinal) { "Patients.ReferredBy" };
+    private static readonly HashSet<string> IndexesDroppedLater = new(StringComparer.Ordinal);
+
     private static readonly HashSet<string> DroppedLater = new(StringComparer.Ordinal) { "DiagnosticOrders", "DiagnosticTests", "DiagnosticTestPriceSchedules", "DiagnosticDepartments", "DiagnosticWorkflowTransitions" };
 
     public const string BaselineId = "20261208171421_Baseline";
@@ -151,7 +155,7 @@ public static class BaselineTransition
             foreach (var p in entity.GetProperties())
             {
                 var col = p.GetColumnName(storeObject);
-                if (col != null && col != "xmin"  && !columns.Contains(table + "." + col)) problems.Add($"column {table}.{col}");
+                if (col != null && col != "xmin" && !ColumnsDroppedLater.Contains(table + "." + col) && !columns.Contains(table + "." + col)) problems.Add($"column {table}.{col}");
             }
             foreach (var i in entity.GetIndexes())
             {
@@ -166,7 +170,7 @@ public static class BaselineTransition
             foreach (var c in entity.GetCheckConstraints())
                 if (!constraints.Contains(Norm(c.Name))) problems.Add($"check constraint {c.Name}");
         }
-        foreach (var i in RawIndexes) if (!indexes.Contains(Norm(i))) problems.Add($"index {i}");
+        foreach (var i in RawIndexes) if (!IndexesDroppedLater.Contains(i) && !indexes.Contains(Norm(i))) problems.Add($"index {i}");
         foreach (var c in RawConstraints) if (!constraints.Contains(Norm(c))) problems.Add($"constraint {c}");
         return problems.Distinct().OrderBy(p => p).ToList();
     }

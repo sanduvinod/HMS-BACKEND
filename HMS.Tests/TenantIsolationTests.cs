@@ -50,7 +50,7 @@ public sealed class TenantIsolationTests
     public async Task Other_hospitals_patient_cannot_be_changed_or_deleted()
     {
         var update = await _env.A.Admin.SendAsync(HttpMethod.Put, $"/api/v1/patients/{_env.B.PatientId}",
-            new { fullName = "Hijacked Name", gender = "Male", age = 30, phone = "9123456780" });
+            new { fullName = "Hijacked Name", title = "Mr.", age = 30, phone = "9123456780" });
         Assert.False((int)update.Status is >= 200 and < 300, $"Update of another hospital's patient returned {(int)update.Status}");
 
         var delete = await _env.A.Admin.SendAsync(HttpMethod.Delete, $"/api/v1/patients/{_env.B.PatientId}");

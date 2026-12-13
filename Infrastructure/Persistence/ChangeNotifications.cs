@@ -18,9 +18,9 @@ internal static class ChangeNotifications
 
     private static readonly Dictionary<string, string> PatientFields = new()
     {
-        ["FullName"] = "Patient Name", ["Dob"] = "Date of Birth", ["AgeYears"] = "Age", ["Gender"] = "Gender", ["BloodGroup"] = "Blood Group",
+        ["FullName"] = "Patient Name", ["Dob"] = "Date of Birth", ["AgeYears"] = "Age", ["Title"] = "Title", ["BloodGroup"] = "Blood Group",
         ["Phone"] = "Mobile Number", ["AlternatePhone"] = "Alternate Mobile Number", ["Email"] = "Email Address",
-        ["NationalId"] = "Aadhaar Number", ["Occupation"] = "Occupation", ["ReferredBy"] = "Referral Doctor", ["RegistrationName"] = "Registration Name", ["RegistrationPhone"] = "Registration Phone",
+        ["NationalId"] = "Aadhaar Number", ["Occupation"] = "Occupation", ["RegistrationName"] = "Registration Name", ["RegistrationPhone"] = "Registration Phone",
         ["AddressLine1"] = "House Number, Street and Locality", ["City"] = "City/Town", ["PostalCode"] = "Postal Code",
         ["EmergencyContactName"] = "Emergency Contact Name", ["EmergencyContactPhone"] = "Emergency Mobile Number", ["IsActive"] = "Active",
     };

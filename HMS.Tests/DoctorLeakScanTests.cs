@@ -63,7 +63,7 @@ public sealed class DoctorLeakScanTests
         var a = await NewDoctor(h, roleId, "Orthopedician");
         var b = await NewDoctor(h, roleId, "Cardiologist");
 
-        async Task<Guid> Patient(string name) => (await Ok(h.Admin, HttpMethod.Post, "/api/v1/patients", new { fullName = name, gender = "Male", age = 33, phone = "9" + Digits(9), city = "Pune" })).GetProperty("id").GetGuid();
+        async Task<Guid> Patient(string name) => (await Ok(h.Admin, HttpMethod.Post, "/api/v1/patients", new { fullName = name, title = "Mr.", age = 33, phone = "9" + Digits(9), city = "Pune" })).GetProperty("id").GetGuid();
         var nameB = "LeakBeeOp" + tag; var nameBIp = "LeakBeeIp" + tag;
         var p1 = await Patient("LeakAyeOp" + tag); var p2 = await Patient(nameB); var p4 = await Patient(nameBIp);
         var today = DateOnly.FromDateTime(DateTime.Now).ToString("yyyy-MM-dd");
